@@ -1,0 +1,113 @@
+name: Render VeckHub Tutorial Lengkap 16x9 (Remotion + Edge-TTS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tts_rate:
+        description: "Kecepatan suara edge-tts (default +0% agar santai & 5+ menit)"
+        required: false
+        default: "+0%"
+        type: string
+      crf:
+        description: "Kualitas video H.264 CRF (18-24, makin kecil makin tajam)"
+        required: false
+        default: "20"
+        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "scripts/generate_voice.py"
+      - "package.json"
+      - ".github/workflows/render-lengkap-16x9.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system dependencies (FFmpeg & Chromium libs)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            libnss3 \
+            libdbus-1-3 \
+            libatk1.0-0 \
+            libatk-bridge2.0-0 \
+            libcups2 \
+            libdrm2 \
+            libxkbcommon0 \
+            libxcomposite1 \
+            libxdamage1 \
+            libxfixes3 \
+            libxrandr2 \
+            libgbm1 \
+            libasound2t64 || sudo apt-get install -y --no-install-recommends libasound2
+
+      - name: Install Python edge-tts
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install edge-tts
+
+      - name: Generate AI Voiceover (id-ID-ArdiNeural) & sync timing.json
+        env:
+          TTS_VOICE: "id-ID-ArdiNeural"
+          TTS_RATE: "${{ github.event.inputs.tts_rate || '+0%' }}"
+          TTS_PITCH: "+0Hz"
+        run: |
+          python3 scripts/generate_voice.py
+          ls -lh public/audio/
+          cat src/timing.json
+
+      - name: Install Node.js dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Render Remotion video (1920x1080, 16:9, 30fps)
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts VeckHubLengkap out/veckhub-tutorial-lengkap-16x9.mp4 \
+            --codec=h264 \
+            --crf="${{ github.event.inputs.crf || '20' }}" \
+            --pixel-format=yuv420p \
+            --concurrency=2
+
+      - name: Verify output specs
+        run: |
+          ffprobe -v error \
+            -select_streams v:0 \
+            -show_entries stream=width,height,r_frame_rate,codec_name \
+            -show_entries format=duration,size \
+            -of default=noprint_wrappers=1 \
+            out/veckhub-tutorial-lengkap-16x9.mp4
+
+      - name: Upload rendered MP4 & audio
+        uses: actions/upload-artifact@v4
+        with:
+          name: veckhub-tutorial-lengkap-16x9-1080p
+          path: |
+            out/veckhub-tutorial-lengkap-16x9.mp4
+            public/audio/*.mp3
+            src/timing.json
+          retention-days: 30
