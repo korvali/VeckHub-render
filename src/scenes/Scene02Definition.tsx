@@ -6,154 +6,141 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import {THEME} from '../theme';
-import {Background} from '../components/Background';
-import {TerminalWindow} from '../components/TerminalWindow';
+import { Background } from '../components/Background';
+import { TerminalFrame } from '../components/TerminalFrame';
+import { COLORS, FONT_MONO, FONT_SANS } from '../data/script';
 
 export const Scene02Definition: React.FC = () => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const { fps } = useVideoConfig();
 
-  const headerSpring = spring({
-    frame,
+  const cardSpring = spring({
+    frame: frame - 12,
     fps,
-    config: {damping: 14, stiffness: 120},
-  });
-  const winSpring = spring({
-    frame: Math.max(0, frame - 10),
-    fps,
-    config: {damping: 14, stiffness: 110},
+    config: { damping: 14, stiffness: 100 },
   });
 
-  const typed = 'VeckHub --about';
-  const chars = Math.floor(
-    interpolate(frame, [28, 70], [0, typed.length], {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    })
-  );
-  const showOutput = frame >= 76;
+  const pillars = [
+    { label: 'All-in-One', desc: 'Berbagai macam tools dalam 1 aplikasi' },
+    { label: 'Berbasis Web', desc: 'Langsung jalan di browser apa pun' },
+    { label: 'Semua Kalangan', desc: 'Ramah pemula hingga developer' },
+  ];
 
   return (
     <AbsoluteFill>
-      <Background accentColor={THEME.blue} />
-
+      <Background accentColor={COLORS.blueAccent} />
       <AbsoluteFill
         style={{
           justifyContent: 'center',
           alignItems: 'center',
-          padding: '120px 60px 300px',
-          gap: 44,
+          padding: '0 64px 230px 64px',
         }}
       >
         <div
           style={{
-            transform: `translateY(${(1 - headerSpring) * 30}px)`,
-            opacity: headerSpring,
-            textAlign: 'center',
+            fontFamily: FONT_MONO,
+            fontSize: 26,
+            color: COLORS.cyan,
+            letterSpacing: 3,
+            textTransform: 'uppercase',
+            marginBottom: 22,
           }}
         >
-          <div
-            style={{
-              fontFamily: THEME.fontMono,
-              fontSize: 28,
-              color: THEME.cyan,
-              letterSpacing: 2,
-              textTransform: 'uppercase',
-              marginBottom: 14,
-            }}
-          >
-            Apa Itu VeckHub?
-          </div>
-          <div
-            style={{
-              fontFamily: THEME.fontSans,
-              fontSize: 64,
-              fontWeight: 800,
-              color: THEME.white,
-              lineHeight: 1.15,
-            }}
-          >
-            Terminal Platform
-            <br />
-            <span style={{color: THEME.cyan}}>All-in-One di Browser</span>
-          </div>
+          Apa Itu VeckHub?
         </div>
+
+        <h2
+          style={{
+            fontFamily: FONT_SANS,
+            fontSize: 64,
+            fontWeight: 800,
+            color: COLORS.textBright,
+            textAlign: 'center',
+            lineHeight: 1.15,
+            marginBottom: 44,
+          }}
+        >
+          Terminal Platform{' '}
+          <span style={{ color: COLORS.cyan }}>Serba Bisa</span>
+        </h2>
 
         <div
           style={{
             width: '100%',
-            transform: `scale(${0.92 + winSpring * 0.08})`,
-            opacity: winSpring,
+            transform: `scale(${0.92 + 0.08 * Math.min(1, cardSpring)})`,
+            opacity: Math.min(1, cardSpring),
           }}
         >
-          <TerminalWindow>
-            <div style={{fontSize: 28, color: THEME.dimmer}}>
-              ● Baru datang kesini? ketik{' '}
-              <span style={{color: THEME.cyan}}>help</span> untuk lihat tutorial.
-            </div>
-
-            <div style={{fontSize: 32, display: 'flex', gap: 12}}>
-              <span style={{color: THEME.cyan, fontWeight: 700}}>❯</span>
-              <span style={{color: THEME.cyanSoft}}>
-                {typed.slice(0, chars)}
-              </span>
-              {frame % 24 < 12 && (
-                <span style={{color: THEME.cyan}}>▍</span>
-              )}
-            </div>
-
-            {showOutput && (
-              <div
-                style={{
-                  marginTop: 12,
-                  padding: '24px 26px',
-                  borderRadius: 18,
-                  background: 'rgba(34, 211, 238, 0.06)',
-                  border: `1.5px solid ${THEME.borderCyan}`,
-                  fontSize: 29,
-                  lineHeight: 1.55,
-                  color: THEME.white,
-                  fontFamily: THEME.fontSans,
-                }}
-              >
-                <strong style={{color: THEME.cyan}}>VeckHub</strong> merupakan{' '}
-                <strong>terminal platform</strong> yang menyediakan berbagai
-                macam tools untuk <strong>semua kalangan</strong> di dalam{' '}
-                <strong style={{color: THEME.green}}>1 aplikasi</strong>.
+          <TerminalFrame title="veckhub.cc">
+            <div style={{ fontSize: 30, lineHeight: 1.6 }}>
+              <div style={{ color: COLORS.textDim, marginBottom: 18 }}>
+                <span style={{ color: COLORS.cyan }}>&#x276F;</span> tentang
+                veckhub
               </div>
-            )}
-
-            {showOutput && (
+              <div style={{ color: COLORS.textBright, marginBottom: 28 }}>
+                Terminal platform yang menyediakan berbagai macam tools untuk
+                semua kalangan di dalam{' '}
+                <span style={{ color: COLORS.green, fontWeight: 700 }}>
+                  1 aplikasi web
+                </span>
+                .
+              </div>
               <div
                 style={{
                   display: 'flex',
-                  gap: 14,
-                  flexWrap: 'wrap',
-                  marginTop: 8,
+                  flexDirection: 'column',
+                  gap: 18,
+                  marginTop: 12,
                 }}
               >
-                {['Web Browser', 'HTML5 & JS', 'Ringan', 'PWA Ready'].map(
-                  (chip) => (
-                    <span
-                      key={chip}
+                {pillars.map((p, idx) => {
+                  const itemOp = interpolate(
+                    frame,
+                    [45 + idx * 24, 65 + idx * 24],
+                    [0, 1],
+                    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+                  );
+                  return (
+                    <div
+                      key={p.label}
                       style={{
-                        fontSize: 22,
-                        color: THEME.green,
-                        background: 'rgba(74, 222, 128, 0.1)',
-                        border: '1.5px solid rgba(74, 222, 128, 0.35)',
-                        padding: '8px 18px',
-                        borderRadius: 999,
-                        fontWeight: 600,
+                        opacity: itemOp,
+                        padding: '18px 22px',
+                        borderRadius: 16,
+                        background: 'rgba(2, 4, 10, 0.58)',
+                        border: '1px solid rgba(34, 211, 238, 0.22)',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: 16,
                       }}
                     >
-                      ✓ {chip}
-                    </span>
-                  )
-                )}
+                      <span
+                        style={{
+                          fontFamily: FONT_MONO,
+                          fontSize: 26,
+                          fontWeight: 700,
+                          color: COLORS.cyan,
+                        }}
+                      >
+                        {p.label}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: FONT_SANS,
+                          fontSize: 24,
+                          color: COLORS.textDim,
+                          textAlign: 'right',
+                        }}
+                      >
+                        {p.desc}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
-            )}
-          </TerminalWindow>
+            </div>
+          </TerminalFrame>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

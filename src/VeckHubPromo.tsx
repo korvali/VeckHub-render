@@ -1,93 +1,50 @@
 import React from 'react';
-import {
-  AbsoluteFill,
-  Audio,
-  Series,
-  staticFile,
-  useCurrentFrame,
-  useVideoConfig,
-} from 'remotion';
-import voiceoverMetaRaw from './voiceover-meta.json';
-import {SCENE_CAPTIONS, SceneId, VoiceoverMeta} from './voiceover-data';
-import {THEME} from './theme';
-import {SubtitleBar} from './components/SubtitleBar';
-import {Scene01Hook} from './scenes/Scene01Hook';
-import {Scene02Definition} from './scenes/Scene02Definition';
-import {Scene03Why} from './scenes/Scene03Why';
-import {Scene04Privacy} from './scenes/Scene04Privacy';
-import {Scene05AiMode} from './scenes/Scene05AiMode';
-import {Scene06TerminalUx} from './scenes/Scene06TerminalUx';
-import {Scene07AddonRain} from './scenes/Scene07AddonRain';
-import {Scene08Docs} from './scenes/Scene08Docs';
-import {Scene09Cta} from './scenes/Scene09Cta';
+import { AbsoluteFill, Audio, Sequence, staticFile } from 'remotion';
+import timingJson from './timing.json';
+import { TimingManifest } from './data/script';
+import { SubtitleBar } from './components/SubtitleBar';
+import { Scene01Intro } from './scenes/Scene01Intro';
+import { Scene02Definition } from './scenes/Scene02Definition';
+import { Scene03WhyVeckHub } from './scenes/Scene03WhyVeckHub';
+import { Scene04Privacy } from './scenes/Scene04Privacy';
+import { Scene05TerminalDemo } from './scenes/Scene05TerminalDemo';
+import { Scene06AiMode } from './scenes/Scene06AiMode';
+import { Scene07AddonDocs } from './scenes/Scene07AddonDocs';
+import { Scene08Outro } from './scenes/Scene08Outro';
 
-const voiceoverMeta = voiceoverMetaRaw as VoiceoverMeta;
+const timing = timingJson as TimingManifest;
 
-const SCENE_COMPONENTS: Record<SceneId, React.FC> = {
-  '01-hook': Scene01Hook,
-  '02-definition': Scene02Definition,
-  '03-why': Scene03Why,
-  '04-privacy': Scene04Privacy,
-  '05-ai-mode': Scene05AiMode,
-  '06-terminal-ux': Scene06TerminalUx,
-  '07-addon-rain': Scene07AddonRain,
-  '08-docs': Scene08Docs,
-  '09-cta': Scene09Cta,
+const SCENE_COMPONENTS: Record<string, React.FC> = {
+  scene_01: Scene01Intro,
+  scene_02: Scene02Definition,
+  scene_03: Scene03WhyVeckHub,
+  scene_04: Scene04Privacy,
+  scene_05: Scene05TerminalDemo,
+  scene_06: Scene06AiMode,
+  scene_07: Scene07AddonDocs,
+  scene_08: Scene08Outro,
 };
 
 export const VeckHubPromo: React.FC = () => {
-  const frame = useCurrentFrame();
-  const {durationInFrames} = useVideoConfig();
-  const progress = Math.min(100, Math.max(0, (frame / durationInFrames) * 100));
-
   return (
-    <AbsoluteFill style={{backgroundColor: THEME.bgDark}}>
-      <Series>
-        {voiceoverMeta.scenes.map((scene, index) => {
-          const SceneComponent = SCENE_COMPONENTS[scene.id];
-          return (
-            <Series.Sequence
-              key={scene.id}
-              durationInFrames={scene.frames}
-              name={scene.title}
-            >
-              <SceneComponent />
-              {voiceoverMeta.hasAudio && (
-                <Audio src={staticFile(scene.audioFile)} volume={1} />
-              )}
-              <SubtitleBar
-                text={SCENE_CAPTIONS[scene.id]}
-                sceneLabel={scene.title}
-                stepIndex={index}
-                totalSteps={voiceoverMeta.scenes.length}
-              />
-            </Series.Sequence>
-          );
-        })}
-      </Series>
-
-      {/* Top progress bar */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 56,
-          left: 56,
-          right: 56,
-          height: 8,
-          borderRadius: 999,
-          background: 'rgba(255, 255, 255, 0.14)',
-          overflow: 'hidden',
-        }}
-      >
-        <div
-          style={{
-            width: `${progress}%`,
-            height: '100%',
-            background: `linear-gradient(90deg, ${THEME.blueBrand}, ${THEME.cyan})`,
-            borderRadius: 999,
-          }}
-        />
-      </div>
+    <AbsoluteFill style={{ backgroundColor: '#02040a' }}>
+      {timing.scenes.map((scene) => {
+        const Component = SCENE_COMPONENTS[scene.id] || Scene01Intro;
+        return (
+          <Sequence
+            key={scene.id}
+            from={scene.startFrame}
+            durationInFrames={scene.durationInFrames}
+            name={scene.title}
+          >
+            <Component />
+            <SubtitleBar text={scene.text} />
+            {timing.hasAudio && (
+              <Audio src={staticFile(scene.audioFile)} volume={1} />
+            )}
+          </Sequence>
+        );
+      })}
     </AbsoluteFill>
   );
 };

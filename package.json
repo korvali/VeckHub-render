@@ -1,0 +1,24 @@
+{
+  "name": "veckhub-promo-video",
+  "version": "1.0.0",
+  "description": "Video promosi VeckHub 9:16 (1080x1920) dengan Remotion dan AI Voice edge-tts id-ID-ArdiNeural",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "studio": "remotion studio src/index.ts",
+    "voice": "python3 scripts/generate_voice.py",
+    "render": "remotion render src/index.ts VeckHubPromo out/veckhub-promo.mp4 --codec=h264 --crf=18",
+    "render:full": "python3 scripts/generate_voice.py && remotion render src/index.ts VeckHubPromo out/veckhub-promo.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.240",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.240"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.2"
+  }
+}

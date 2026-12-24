@@ -1,0 +1,91 @@
+{
+  "hasAudio": false,
+  "voice": "id-ID-ArdiNeural",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 3660,
+  "totalDurationSec": 122,
+  "scenes": [
+    {
+      "id": "scene_01",
+      "title": "Intro",
+      "audioFile": "audio/scene_01.mp3",
+      "audioDurationSec": 8.5,
+      "durationSec": 9,
+      "startFrame": 0,
+      "durationInFrames": 270,
+      "text": "Capek gonta-ganti puluhan tab browser dan aplikasi cuma buat satu kerjaan kecil? Saatnya kenalan sama VeckHub!"
+    },
+    {
+      "id": "scene_02",
+      "title": "Definisi VeckHub",
+      "audioFile": "audio/scene_02.mp3",
+      "audioDurationSec": 13.5,
+      "durationSec": 14,
+      "startFrame": 270,
+      "durationInFrames": 420,
+      "text": "VeckHub adalah terminal platform all-in-one yang menyediakan berbagai macam tools untuk semua kalangan, cukup di dalam satu aplikasi web di veckhub dot cc. Ringan, modern, dan bisa langsung dipakai dari browser apa pun."
+    },
+    {
+      "id": "scene_03",
+      "title": "Mengapa Harus VeckHub",
+      "audioFile": "audio/scene_03.mp3",
+      "audioDurationSec": 15.5,
+      "durationSec": 16,
+      "startFrame": 690,
+      "durationInFrames": 480,
+      "text": "Kenapa harus VeckHub? Pertama, seratus persen gratis, tanpa biaya tersembunyi, dan tanpa limit pemakaian. Kedua, nggak perlu login atau bikin akun. Buka website, langsung jalan. Cocok buat developer, pelajar, sampai pengguna umum."
+    },
+    {
+      "id": "scene_04",
+      "title": "Privasi Total",
+      "audioFile": "audio/scene_04.mp3",
+      "audioDurationSec": 15.5,
+      "durationSec": 16,
+      "startFrame": 1170,
+      "durationInFrames": 480,
+      "text": "Soal privasi, semua pemrosesan dijalankan langsung di browser kamu tanpa server penyimpanan VeckHub. Tim VeckHub tidak menyimpan, tidak mencatat, dan tidak tahu file, teks, maupun API Key kamu. Kredensial tersimpan seratus persen lokal di perangkatmu."
+    },
+    {
+      "id": "scene_05",
+      "title": "Terminal Cepat & Interaktif",
+      "audioFile": "audio/scene_05.mp3",
+      "audioDurationSec": 17.5,
+      "durationSec": 18,
+      "startFrame": 1650,
+      "durationInFrames": 540,
+      "text": "Antarmuka terminalnya super cepat dan ramah pemula. Cukup ketik help untuk tutorial interaktif, atau perintah untuk melihat semua tools. Pakai singkatan huruf v, navigasi riwayat dengan tombol panah, bahkan ada efek hujan lewat perintah VeckHub strip strip hujan."
+    },
+    {
+      "id": "scene_06",
+      "title": "Mode AI BYOK",
+      "audioFile": "audio/scene_06.mp3",
+      "audioDurationSec": 16.5,
+      "durationSec": 17,
+      "startFrame": 2190,
+      "durationInFrames": 510,
+      "text": "Nggak hafal perintah? Aktifkan Mode AI! VeckHub mendukung OpenAI, Gemini, Groq, sampai server pribadi BYOS dengan API Key milikmu sendiri. Kamu bahkan bisa mengatur kepribadian AI kustom sesuai gaya bahasamu."
+    },
+    {
+      "id": "scene_07",
+      "title": "Add-on, Article & PWA",
+      "audioFile": "audio/scene_07.mp3",
+      "audioDurationSec": 15.5,
+      "durationSec": 16,
+      "startFrame": 2700,
+      "durationInFrames": 480,
+      "text": "Bukan cuma itu. Tersedia sistem Add-on fleksibel yang bisa diaktifkan kapan saja, dokumentasi Article lengkap untuk pemula hingga non-IT, dan dukungan PWA agar VeckHub bisa dipasang seperti aplikasi di HP maupun desktop."
+    },
+    {
+      "id": "scene_08",
+      "title": "Outro & CTA",
+      "audioFile": "audio/scene_08.mp3",
+      "audioDurationSec": 15.5,
+      "durationSec": 16,
+      "startFrame": 3180,
+      "durationInFrames": 480,
+      "text": "Satu terminal, segudang tools, gratis, tanpa login, dan privasi terjaga. Kunjungi sekarang di www dot veckhub dot cc, ketik help, dan rasakan sendiri bedanya!"
+    }
+  ]
+}

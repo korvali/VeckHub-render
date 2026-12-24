@@ -1,95 +1,70 @@
 import React from 'react';
-import {interpolate, useCurrentFrame} from 'remotion';
-import {THEME} from '../theme';
+import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { COLORS, FONT_SANS } from '../data/script';
 
 interface SubtitleBarProps {
   text: string;
-  sceneLabel: string;
-  stepIndex: number;
-  totalSteps: number;
 }
 
-export const SubtitleBar: React.FC<SubtitleBarProps> = ({
-  text,
-  sceneLabel,
-  stepIndex,
-  totalSteps,
-}) => {
+export const SubtitleBar: React.FC<SubtitleBarProps> = ({ text }) => {
   const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 12], [0, 1], {
-    extrapolateRight: 'clamp',
-  });
-  const translateY = interpolate(frame, [0, 12], [20, 0], {
-    extrapolateRight: 'clamp',
-  });
+  const { durationInFrames } = useVideoConfig();
+
+  const opacity = interpolate(
+    frame,
+    [0, 12, durationInFrames - 12, durationInFrames],
+    [0, 1, 1, 0],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  );
+
+  // Tampilkan kalimat aktif secara dinamis mengikuti progres scene
+  const cleanText = text
+    .replace(/veckhub dot cc/gi, 'veckhub.cc')
+    .replace(/www dot veckhub dot cc/gi, 'www.veckhub.cc')
+    .replace(/strip strip hujan/gi, '--hujan');
+
+  const progress = Math.min(1, Math.max(0, frame / Math.max(1, durationInFrames - 18)));
+  const words = cleanText.split(' ');
+  const chunkSize = 8;
+  const totalChunks = Math.ceil(words.length / chunkSize);
+  const currentChunkIdx = Math.min(
+    totalChunks - 1,
+    Math.floor(progress * totalChunks)
+  );
+  const displayedText = words
+    .slice(currentChunkIdx * chunkSize, (currentChunkIdx + 1) * chunkSize)
+    .join(' ');
 
   return (
     <div
       style={{
         position: 'absolute',
-        left: 52,
-        right: 52,
-        bottom: 110,
+        left: 56,
+        right: 56,
+        bottom: 130,
         opacity,
-        transform: `translateY(${translateY}px)`,
         display: 'flex',
-        flexDirection: 'column',
-        gap: 14,
+        justifyContent: 'center',
       }}
     >
       <div
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '0 8px',
-        }}
-      >
-        <span
-          style={{
-            fontFamily: THEME.fontMono,
-            fontSize: 22,
-            fontWeight: 700,
-            color: THEME.cyan,
-            letterSpacing: 1.4,
-            textTransform: 'uppercase',
-          }}
-        >
-          {String(stepIndex + 1).padStart(2, '0')} / {String(totalSteps).padStart(2, '0')} · {sceneLabel}
-        </span>
-        <span
-          style={{
-            fontFamily: THEME.fontMono,
-            fontSize: 20,
-            color: THEME.dimmer,
-          }}
-        >
-          veckhub.cc
-        </span>
-      </div>
-
-      <div
-        style={{
           background: 'rgba(2, 4, 10, 0.86)',
-          border: `1.5px solid ${THEME.borderCyan}`,
-          borderRadius: 24,
-          padding: '24px 30px',
+          border: '1.5px solid rgba(34, 211, 238, 0.35)',
+          borderRadius: 22,
+          padding: '20px 30px',
+          maxWidth: 940,
+          textAlign: 'center',
+          fontFamily: FONT_SANS,
+          fontSize: 34,
+          fontWeight: 700,
+          lineHeight: 1.35,
+          color: COLORS.textBright,
+          boxShadow: '0 14px 40px rgba(0, 0, 0, 0.65)',
           backdropFilter: 'blur(8px)',
-          boxShadow: '0 16px 40px rgba(0, 0, 0, 0.7)',
         }}
       >
-        <div
-          style={{
-            fontFamily: THEME.fontSans,
-            fontSize: 33,
-            lineHeight: 1.38,
-            fontWeight: 600,
-            color: THEME.white,
-            textAlign: 'center',
-          }}
-        >
-          {text}
-        </div>
+        {displayedText}
       </div>
     </div>
   );

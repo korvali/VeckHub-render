@@ -1,57 +1,120 @@
 import React from 'react';
-import {AbsoluteFill, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {THEME} from '../theme';
-import {Background} from '../components/Background';
+import {
+  AbsoluteFill,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import { Background } from '../components/Background';
+import { COLORS, FONT_MONO, FONT_SANS } from '../data/script';
+
+const PRIVACY_POINTS = [
+  'Tidak ada server penyimpanan VeckHub',
+  'Tidak mencatat aktivitas atau file kamu',
+  'API Key & token 100% lokal di browser',
+  'Koneksi AI langsung dari browser ke provider',
+];
 
 export const Scene04Privacy: React.FC = () => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const { fps } = useVideoConfig();
 
-  const card1 = spring({frame: Math.max(0, frame - 10), fps, config: {damping: 14}});
-  const card2 = spring({frame: Math.max(0, frame - 34), fps, config: {damping: 14}});
-  const listP = spring({frame: Math.max(0, frame - 60), fps, config: {damping: 14}});
+  const shieldScale = spring({
+    frame: frame - 8,
+    fps,
+    config: { damping: 12, stiffness: 110 },
+  });
 
   return (
     <AbsoluteFill>
-      <Background accentColor={THEME.cyan} />
-
+      <Background accentColor={COLORS.cyan} />
       <AbsoluteFill
         style={{
           justifyContent: 'center',
           alignItems: 'center',
-          padding: '120px 64px 310px',
-          gap: 36,
+          padding: '0 64px 230px 64px',
         }}
       >
-        <div style={{textAlign: 'center'}}>
-          <div
-            style={{
-              fontFamily: THEME.fontMono,
-              fontSize: 28,
-              color: THEME.cyan,
-              letterSpacing: 2,
-              textTransform: 'uppercase',
-              marginBottom: 14,
-            }}
+        <div
+          style={{
+            width: 168,
+            height: 168,
+            borderRadius: '50%',
+            background: 'rgba(34, 211, 238, 0.1)',
+            border: `3px solid ${COLORS.cyan}`,
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginBottom: 38,
+            transform: `scale(${Math.max(0, shieldScale)})`,
+            boxShadow: '0 0 60px rgba(34, 211, 238, 0.25)',
+          }}
+        >
+          <svg
+            width="86"
+            height="86"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={COLORS.cyan}
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           >
-            Privasi & Keamanan Data
-          </div>
-          <div
-            style={{
-              fontFamily: THEME.fontSans,
-              fontSize: 62,
-              fontWeight: 800,
-              color: THEME.white,
-              lineHeight: 1.15,
-            }}
-          >
-            Diproses <span style={{color: THEME.green}}>100% di Browser</span>
-            <br />
-            Tanpa Server VeckHub
-          </div>
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
         </div>
 
-        {/* Architecture flow diagram */}
+        <div
+          style={{
+            fontFamily: FONT_MONO,
+            fontSize: 26,
+            color: COLORS.cyan,
+            letterSpacing: 3,
+            textTransform: 'uppercase',
+            marginBottom: 14,
+          }}
+        >
+          Client-Side First
+        </div>
+
+        <h2
+          style={{
+            fontFamily: FONT_SANS,
+            fontSize: 64,
+            fontWeight: 800,
+            color: COLORS.textBright,
+            textAlign: 'center',
+            lineHeight: 1.15,
+            marginBottom: 44,
+          }}
+        >
+          Privasi <span style={{ color: COLORS.green }}>100% Terjaga</span>
+        </h2>
+
+        {/* Browser -> Local processing badge */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 20,
+            marginBottom: 42,
+            padding: '18px 30px',
+            borderRadius: 18,
+            background: 'rgba(11, 19, 41, 0.9)',
+            border: '1.5px solid rgba(74, 222, 128, 0.35)',
+            fontFamily: FONT_MONO,
+            fontSize: 24,
+          }}
+        >
+          <span style={{ color: COLORS.cyan }}>Browser Kamu</span>
+          <span style={{ color: COLORS.green }}>&#x27F7;</span>
+          <span style={{ color: COLORS.green, fontWeight: 700 }}>
+            Local Processing
+          </span>
+        </div>
+
         <div
           style={{
             width: '100%',
@@ -60,106 +123,51 @@ export const Scene04Privacy: React.FC = () => {
             gap: 20,
           }}
         >
-          <div
-            style={{
-              transform: `scale(${card1})`,
-              opacity: card1,
-              background: 'rgba(74, 222, 128, 0.1)',
-              border: '2px solid rgba(74, 222, 128, 0.45)',
-              borderRadius: 24,
-              padding: '28px 32px',
-              textAlign: 'center',
-            }}
-          >
-            <div
-              style={{
-                fontFamily: THEME.fontMono,
-                fontSize: 36,
-                fontWeight: 800,
-                color: THEME.green,
-                marginBottom: 8,
-              }}
-            >
-              Browser Kamu (Lokal)
-            </div>
-            <div
-              style={{
-                fontFamily: THEME.fontSans,
-                fontSize: 27,
-                color: THEME.white,
-              }}
-            >
-              File · Aktivitas · Token · API Key · Riwayat Perintah
-            </div>
-          </div>
-
-          <div
-            style={{
-              transform: `scale(${card2})`,
-              opacity: card2,
-              background: 'rgba(251, 113, 133, 0.08)',
-              border: '2px dashed rgba(251, 113, 133, 0.5)',
-              borderRadius: 24,
-              padding: '24px 32px',
-              textAlign: 'center',
-            }}
-          >
-            <div
-              style={{
-                fontFamily: THEME.fontMono,
-                fontSize: 32,
-                fontWeight: 800,
-                color: THEME.rose,
-              }}
-            >
-              ✕ Server Penyimpanan VeckHub (TIDAK ADA)
-            </div>
-          </div>
-        </div>
-
-        <div
-          style={{
-            width: '100%',
-            opacity: listP,
-            transform: `translateY(${(1 - listP) * 24}px)`,
-            background: `linear-gradient(145deg, ${THEME.bgPanel}, ${THEME.bgPanelDeep})`,
-            border: `1.5px solid ${THEME.borderCyan}`,
-            borderRadius: 24,
-            padding: '28px 32px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 18,
-          }}
-        >
-          {[
-            'Tidak mencatat aktivitas pengguna',
-            'Tidak menyimpan file atau token di server',
-            'Koneksi pihak ketiga langsung dari browser kamu',
-          ].map((line) => (
-            <div
-              key={line}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 16,
-                fontFamily: THEME.fontSans,
-                fontSize: 29,
-                color: THEME.white,
-              }}
-            >
-              <span
+          {PRIVACY_POINTS.map((text, idx) => {
+            const op = interpolate(
+              frame,
+              [36 + idx * 28, 56 + idx * 28],
+              [0, 1],
+              { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+            );
+            const y = interpolate(
+              frame,
+              [36 + idx * 28, 56 + idx * 28],
+              [24, 0],
+              { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+            );
+            return (
+              <div
+                key={text}
                 style={{
-                  color: THEME.green,
-                  fontFamily: THEME.fontMono,
-                  fontWeight: 800,
+                  opacity: op,
+                  transform: `translateY(${y}px)`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 20,
+                  padding: '22px 28px',
+                  borderRadius: 18,
+                  background: 'rgba(2, 4, 10, 0.68)',
+                  border: '1px solid rgba(34, 211, 238, 0.2)',
+                  fontFamily: FONT_SANS,
                   fontSize: 30,
+                  color: COLORS.textBright,
                 }}
               >
-                ✓
-              </span>
-              {line}
-            </div>
-          ))}
+                <span
+                  style={{
+                    color: COLORS.green,
+                    fontFamily: FONT_MONO,
+                    fontWeight: 800,
+                    fontSize: 32,
+                  }}
+                >
+                  &#x2713;
+                </span>
+                <span>{text}</span>
+              </div>
+            );
+          })}
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
