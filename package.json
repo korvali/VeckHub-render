@@ -1,14 +1,12 @@
 {
-  "name": "veckhub-promo-video",
+  "name": "veckhub-pemula-1menit",
   "version": "1.0.0",
-  "description": "Video promosi VeckHub 9:16 (1080x1920) dengan Remotion dan AI Voice edge-tts id-ID-ArdiNeural",
+  "description": "Animasi 1 menit panduan pemula VeckHub (9:16, 1080x1920) dengan Remotion dan edge-tts ArdiNeural",
   "private": true,
   "scripts": {
     "dev": "remotion studio src/index.ts",
-    "studio": "remotion studio src/index.ts",
     "voice": "python3 scripts/generate_voice.py",
-    "render": "remotion render src/index.ts VeckHubPromo out/veckhub-promo.mp4 --codec=h264 --crf=18",
-    "render:full": "python3 scripts/generate_voice.py && remotion render src/index.ts VeckHubPromo out/veckhub-promo.mp4 --codec=h264 --crf=18"
+    "render": "remotion render src/index.ts VeckHubPemula out/veckhub-pemula-1menit.mp4 --codec=h264 --crf=18"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.240",

@@ -1,156 +1,151 @@
 import React from 'react';
-import {AbsoluteFill, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {THEME} from '../theme';
-import {Background} from '../components/Background';
-
-const PROVIDERS = [
-  {name: 'OpenAI', model: 'Default: gpt-4o-mini', color: THEME.green},
-  {name: 'Gemini', model: 'Default: gemini-2.5-flash', color: THEME.sky},
-  {name: 'Groq', model: 'Default: llama-3.3-70b-versatile', color: THEME.orange},
-  {name: 'BYOS (Server Sendiri)', model: 'Endpoint POST JSON kustom', color: THEME.cyan},
-];
+import {
+  AbsoluteFill,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import { GlowBackground } from '../components/GlowBackground';
+import { COLORS, FONT_MONO, FONT_SANS } from '../theme';
 
 export const Scene05AiMode: React.FC = () => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const { fps } = useVideoConfig();
 
-  const personaSpring = spring({
-    frame: Math.max(0, frame - 90),
+  const bubble1 = spring({
+    frame: frame - 18,
     fps,
-    config: {damping: 14, stiffness: 120},
+    config: { damping: 12, stiffness: 120 },
+  });
+  const spark = spring({
+    frame: frame - 85,
+    fps,
+    config: { damping: 10, stiffness: 140 },
+  });
+  const bubble2 = spring({
+    frame: frame - 135,
+    fps,
+    config: { damping: 12, stiffness: 120 },
   });
 
   return (
     <AbsoluteFill>
-      <Background accentColor={THEME.purple} />
-
+      <GlowBackground primary={COLORS.purple} secondary={COLORS.cyan} />
       <AbsoluteFill
         style={{
           justifyContent: 'center',
-          alignItems: 'stretch',
-          padding: '115px 60px 305px',
-          gap: 28,
+          alignItems: 'center',
+          padding: '0 60px 230px 60px',
         }}
       >
-        <div style={{textAlign: 'center', marginBottom: 8}}>
-          <div
-            style={{
-              display: 'inline-block',
-              fontFamily: THEME.fontMono,
-              fontSize: 26,
-              fontWeight: 700,
-              color: THEME.purple,
-              background: 'rgba(168, 85, 247, 0.14)',
-              border: '1.5px solid rgba(168, 85, 247, 0.45)',
-              padding: '8px 22px',
-              borderRadius: 999,
-              marginBottom: 16,
-            }}
-          >
-            ✦ mode AI
+        <div
+          style={{
+            fontFamily: FONT_MONO,
+            fontSize: 26,
+            color: COLORS.purple,
+            letterSpacing: 3,
+            textTransform: 'uppercase',
+            marginBottom: 18,
+            padding: '10px 26px',
+            borderRadius: 999,
+            background: 'rgba(168, 85, 247, 0.16)',
+            border: '2px solid rgba(168, 85, 247, 0.5)',
+          }}
+        >
+          ✦ Fitur Andalan Pemula
+        </div>
+
+        <h2
+          style={{
+            fontFamily: FONT_SANS,
+            fontSize: 64,
+            fontWeight: 900,
+            color: COLORS.textBright,
+            textAlign: 'center',
+            marginBottom: 52,
+            lineHeight: 1.12,
+          }}
+        >
+          Malas Hafal? Pakai{' '}
+          <span style={{ color: COLORS.purple }}>Mode AI</span>!
+        </h2>
+
+        {/* User chat bubble */}
+        <div
+          style={{
+            alignSelf: 'flex-start',
+            transform: `scale(${Math.max(0, bubble1)})`,
+            background: 'rgba(15, 23, 42, 0.96)',
+            border: '2px solid rgba(34, 211, 238, 0.45)',
+            borderRadius: '28px 28px 28px 8px',
+            padding: '28px 34px',
+            maxWidth: 780,
+          }}
+        >
+          <div style={{ fontFamily: FONT_MONO, fontSize: 21, color: COLORS.cyan, marginBottom: 8 }}>
+            Kamu ketik biasa:
           </div>
-          <div
-            style={{
-              fontFamily: THEME.fontSans,
-              fontSize: 60,
-              fontWeight: 800,
-              color: THEME.white,
-              lineHeight: 1.15,
-            }}
-          >
-            Terjemahkan Bahasa Biasa
-            <br />
-            Jadi <span style={{color: THEME.purple}}>Eksekusi Tools</span>
+          <div style={{ fontFamily: FONT_SANS, fontSize: 38, fontWeight: 700, color: COLORS.textBright }}>
+            “Cek alamat IP aku dong!”
           </div>
         </div>
 
+        {/* AI translating arrow */}
         <div
           style={{
+            margin: '38px 0',
+            transform: `scale(${Math.max(0, spark)})`,
             display: 'flex',
-            flexDirection: 'column',
-            gap: 18,
+            alignItems: 'center',
+            gap: 16,
+            fontFamily: FONT_MONO,
+            fontSize: 30,
+            fontWeight: 800,
+            color: COLORS.purple,
+            padding: '14px 28px',
+            borderRadius: 999,
+            background: 'rgba(168, 85, 247, 0.16)',
+            border: '2px solid rgba(168, 85, 247, 0.5)',
           }}
         >
-          {PROVIDERS.map((p, idx) => {
-            const s = spring({
-              frame: Math.max(0, frame - (14 + idx * 14)),
-              fps,
-              config: {damping: 13, stiffness: 120},
-            });
-            return (
-              <div
-                key={p.name}
-                style={{
-                  transform: `translateY(${(1 - s) * 28}px)`,
-                  opacity: s,
-                  background: `linear-gradient(145deg, ${THEME.bgPanel}, ${THEME.bgPanelDeep})`,
-                  border: `2px solid ${p.color}55`,
-                  borderRadius: 22,
-                  padding: '24px 30px',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      fontFamily: THEME.fontSans,
-                      fontSize: 36,
-                      fontWeight: 800,
-                      color: p.color,
-                    }}
-                  >
-                    {p.name}
-                  </div>
-                  <div
-                    style={{
-                      fontFamily: THEME.fontMono,
-                      fontSize: 24,
-                      color: THEME.dim,
-                      marginTop: 6,
-                    }}
-                  >
-                    {p.model}
-                  </div>
-                </div>
-                <div style={{fontSize: 34, color: p.color}}>→</div>
-              </div>
-            );
-          })}
+          ✦ AI Menerjemahkan...
+        </div>
+
+        {/* Auto command output */}
+        <div
+          style={{
+            alignSelf: 'flex-end',
+            transform: `scale(${Math.max(0, bubble2)})`,
+            background: 'rgba(8, 16, 36, 0.96)',
+            border: '2px solid #4ade80',
+            borderRadius: '28px 28px 8px 28px',
+            padding: '28px 34px',
+            maxWidth: 780,
+            boxShadow: '0 0 40px rgba(74, 222, 128, 0.25)',
+          }}
+        >
+          <div style={{ fontFamily: FONT_MONO, fontSize: 21, color: COLORS.green, marginBottom: 8 }}>
+            Otomatis dijalankan:
+          </div>
+          <div style={{ fontFamily: FONT_MONO, fontSize: 42, fontWeight: 900, color: COLORS.green }}>
+            ❯ VeckHub ip ✓
+          </div>
         </div>
 
         <div
           style={{
-            opacity: personaSpring,
-            transform: `scale(${0.92 + personaSpring * 0.08})`,
-            background: 'rgba(34, 211, 238, 0.08)',
-            border: '2px dashed rgba(34, 211, 238, 0.5)',
-            borderRadius: 22,
-            padding: '24px 28px',
+            marginTop: 46,
+            opacity: interpolate(frame, [185, 210], [0, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            }),
+            fontFamily: FONT_MONO,
+            fontSize: 24,
+            color: COLORS.textDim,
           }}
         >
-          <div
-            style={{
-              fontFamily: THEME.fontMono,
-              fontSize: 25,
-              fontWeight: 700,
-              color: THEME.cyan,
-              marginBottom: 8,
-            }}
-          >
-            + Kepribadian AI Kustom & Custom Model
-          </div>
-          <div
-            style={{
-              fontFamily: THEME.fontSans,
-              fontSize: 25,
-              color: THEME.white,
-              lineHeight: 1.4,
-            }}
-          >
-            Bebas atur gaya bicara AI dan nama model. API Key disimpan 100% lokal di browser.
-          </div>
+          Support OpenAI • Gemini • Groq • BYOS
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
