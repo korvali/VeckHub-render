@@ -1,0 +1,124 @@
+name: Render VeckHub Tutorial 60s (9:16)
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "edge-tts voice name"
+        required: false
+        default: "id-ID-ArdiNeural"
+      rate:
+        description: "Kecepatan bicara (contoh: +8%, +10%, +15%)"
+        required: false
+        default: "+10%"
+      pitch:
+        description: "Pitch suara (contoh: +0Hz, -2Hz)"
+        required: false
+        default: "+0Hz"
+      crf:
+        description: "Kualitas video H.264 CRF (18-28)"
+        required: false
+        default: "20"
+
+jobs:
+  render-tutorial-60s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system dependencies (ffmpeg & Chromium libs)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            fonts-liberation \
+            fonts-noto-color-emoji \
+            libasound2t64 || sudo apt-get install -y --no-install-recommends libasound2
+          sudo apt-get install -y --no-install-recommends \
+            libatk1.0-0 \
+            libatk-bridge2.0-0 \
+            libcups2 \
+            libdrm2 \
+            libgbm1 \
+            libgtk-3-0 \
+            libnspr4 \
+            libnss3 \
+            libx11-xcb1 \
+            libxcomposite1 \
+            libxdamage1 \
+            libxfixes3 \
+            libxkbcommon0 \
+            libxrandr2 \
+            xdg-utils
+
+      - name: Install Python dependency (edge-tts)
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate AI Voiceover Tutorial (edge-tts ArdiNeural, max 60s)
+        run: |
+          VOICE="${{ github.event.inputs.voice || 'id-ID-ArdiNeural' }}"
+          RATE="${{ github.event.inputs.rate || '+10%' }}"
+          PITCH="${{ github.event.inputs.pitch || '+0Hz' }}"
+          python3 scripts/generate-voice-tutorial.py \
+            --voice "$VOICE" \
+            --rate "$RATE" \
+            --pitch "$PITCH"
+
+      - name: Install Node dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Ensure Remotion browser is available
+        run: npx remotion browser ensure
+
+      - name: Render Tutorial 60s (9:16, 1080x1920, 30fps)
+        run: |
+          CRF="${{ github.event.inputs.crf || '20' }}"
+          mkdir -p out
+          npx remotion render src/index.ts VeckHubTutorial60 out/veckhub-tutorial-60s-9x16.mp4 \
+            --codec=h264 \
+            --pixel-format=yuv420p \
+            --crf="$CRF" \
+            --concurrency=2 \
+            --log=info
+
+      - name: Verify final video metadata
+        run: |
+          ls -lh out/veckhub-tutorial-60s-9x16.mp4
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=width,height,r_frame_rate,codec_name \
+            -show_entries format=duration \
+            -of default=noprint_wrappers=1 \
+            out/veckhub-tutorial-60s-9x16.mp4
+
+      - name: Upload rendered tutorial video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: veckhub-tutorial-60s-9x16-video
+          path: |
+            out/veckhub-tutorial-60s-9x16.mp4
+            src/tutorial-meta.json
+            public/audio-tutorial/*.mp3
+          retention-days: 30
