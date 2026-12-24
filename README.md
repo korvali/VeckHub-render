@@ -1,60 +1,57 @@
-# VeckHub — Remotion Video Project (16:9 · 1080p · edge-tts `id-ID-ArdiNeural`)
+# VeckHub — Remotion Promotional Video Project
 
-Proyek video Remotion lengkap yang menjelaskan **apa itu VeckHub**, **mengapa harus berbentuk terminal**, **keunggulan**, **arsitektur privasi client-side**, **cara memakai dari pemula hingga mahir**, **Mode AI (OpenAI, Gemini, Groq, BYOS + Persona)**, **Add-on & PWA**, **Easter egg `--hujan`**, **6 Article resmi**, hingga **Disclaimer & Hukum Indonesia**.
+Proyek video promosi **VeckHub** (`https://www.veckhub.cc/`) berbasis **Remotion**, lengkap dengan generator suara AI **edge-tts (`id-ID-ArdiNeural`)**, **subtitle kata-per-kata tersinkronisasi**, serta workflow **GitHub Actions** untuk render otomatis ke MP4 **1920×1080 (16:9, 30fps, durasi minimal 5+ menit)**.
 
-## Spesifikasi
-- **Resolusi**: `1920x1080` (16:9 Full HD)
-- **FPS**: `30`
-- **Voice AI**: `edge-tts` (`id-ID-ArdiNeural`)
-- **Durasi**: Otomatis mengikuti durasi audio `edge-tts` (naskah ±1.130 kata → estimasi ±7,5–9 menit, jauh di atas minimal 5 menit)
-- **Subtitle**: Tersinkronisasi otomatis per kata (`WordBoundary`) ke `src/data/timeline.json` (highlight karaoke) dan diekspor juga ke `public/subtitles/veckhub.srt`
-- **CI/CD Render**: `.github/workflows/render-video.yml`
+## Spesifikasi Video
+- **Resolusi**: 1920×1080 (Full HD 1080p)
+- **Rasio**: 16:9
+- **Frame Rate**: 30 fps
+- **Durasi**: Minimal 5 menit (otomatis disesuaikan dengan durasi asli AI voice; target ~5m 30s – 6m 25s dengan batas minimum `minDurationSec: 310`)
+- **AI Voice**: `edge-tts` — **`id-ID-ArdiNeural`** (Bahasa Indonesia natural)
+- **Subtitle**: Otomatis dari `WordBoundary` asli `edge-tts` → disimpan di `src/data/timeline.json` (highlight kata per kata di layar) & `public/subtitles/veckhub-promo.srt`
 
-## Struktur Proyek
-```text
-veckhub-remotion/
-├── .github/workflows/render-video.yml  # GitHub Actions: TTS + Render 1080p MP4
-├── public/
-│   ├── audio/                          # Hasil generate MP3 id-ID-ArdiNeural
-│   └── subtitles/veckhub.srt           # File subtitle SRT tersinkronisasi penuh
-├── scripts/
-│   ├── narration_script.json           # Naskah 12 scene bahasa Indonesia
-│   ├── generate_tts.py                 # Generator edge-tts + WordBoundary sync
-│   └── build_default_timeline.py       # Timeline estimasi untuk preview cepat
-└── src/
-    ├── components/                     # Logo SVG asli, TerminalWindow, Backdrop, ChromeBar, SubtitleOverlay
-    ├── data/timeline.json              # Data durasi & cue subtitle per scene
-    ├── scenes/                         # 12 scene beranimasi penuh
-    ├── MainVideo.tsx
-    ├── Root.tsx
-    ├── theme.ts
-    └── types.ts
-```
+## Daftar 12 Scene
+1. **Intro & Hook** — Kekacauan tab browser → reveal logo VeckHub
+2. **Definisi VeckHub** — Terminal platform dalam 1 aplikasi web
+3. **Mengapa Harus VeckHub?** — Perbandingan Web Tools Biasa vs VeckHub
+4. **Arsitektur Privasi** — 100% Client-Side tanpa server penyimpanan
+5. **Bebas Akses** — 100% gratis, tanpa login, tanpa limit
+6. **Antarmuka Terminal** — Simulasi `help`, `echo`, `perintah`, kode warna status
+7. **Produktivitas** — Singkatan `v`, autocomplete, memori FIFO 10 log + toast, Share link
+8. **Mode AI Multi-Provider** — OpenAI (`gpt-4o-mini`), Gemini (`gemini-2.5-flash`), Groq (`llama-3.3-70b-versatile`), BYOS & Custom Persona
+9. **Sistem Add-on Modular** — Dropdown interaktif, badge aktif, refresh, hentikan semua
+10. **Dokumentasi Article** — 6 panduan resmi termasuk tips non-IT
+11. **PWA, Easter Egg Hujan & Legal** — Animasi `VeckHub --hujan +2`, transisi Korvali, Disclaimer 4 poin
+12. **Penutup & CTA** — `https://www.veckhub.cc/`
 
-## Cara Render di GitHub Actions (Direkomendasikan)
-1. Upload/extract seluruh isi folder ini ke repositori GitHub baru.
-2. Pastikan file `.github/workflows/render-video.yml` ada di repositori.
-3. Buka tab **Actions** → pilih **Render VeckHub Remotion Video** → klik **Run workflow**.
-4. Kamu bisa mengatur input `voice` (default `id-ID-ArdiNeural`), `rate` (default `+0%`), `crf` (default `18`), dan `concurrency` (default `2`).
-5. Setelah selesai, unduh artifact **`veckhub-remotion-video-1080p`** berisi:
-   - `out/veckhub-tutorial.mp4`
-   - `public/subtitles/veckhub.srt`
-   - `src/data/timeline.json`
+## Cara Render Otomatis di GitHub Actions
+1. Ekstrak seluruh isi proyek ini ke repository GitHub baru (pastikan folder `.github/workflows/render-veckhub-video.yml` ikut ter-push).
+2. Buka tab **Actions** → pilih workflow **Render VeckHub Promo Video (Remotion + Edge-TTS)**.
+3. Klik **Run workflow** (kamu bisa mengubah `voice`, `rate`, atau `crf` bila perlu).
+4. Setelah selesai, unduh artifact:
+   - `veckhub-promo-video-1080p` → berisi `out/veckhub-promo.mp4`
+   - `veckhub-audio-and-subtitles` → berisi file MP3 per scene, `veckhub-promo.srt`, dan `timeline.json`
 
-## Cara Jalankan Secara Lokal
+## Cara Jalankan di Lokal
 ```bash
-# 1. Install dependensi Python & generate audio AI + subtitle exact
-pip install edge-tts mutagen
-python scripts/generate_tts.py --voice id-ID-ArdiNeural --rate +0% --fps 30
+# 1. Install FFmpeg & Python edge-tts
+pip install edge-tts
 
-# 2. Install dependensi Node.js
-npm install --legacy-peer-deps
+# 2. Generate AI voice & sinkronisasi subtitle/durasi
+python3 scripts/generate_voice.py
 
-# 3. Preview di Remotion Studio
-npm run studio
+# 3. Install dependency Remotion
+npm install
 
-# 4. Render MP4 1080p
-npm run render
+# 4. Preview interaktif di Remotion Studio
+npm start
+
+# 5. Render video MP4 1080p
+npm run build
 ```
 
-> Catatan: `src/data/timeline.json` sudah terisi estimasi awal (`hasAudio: false`) agar proyek langsung bisa dibuka & dicek di Remotion Studio. Begitu `python scripts/generate_tts.py` dijalankan (baik lokal maupun otomatis di GitHub Actions), file tersebut langsung diperbarui dengan durasi audio `id-ID-ArdiNeural` asli dan `hasAudio: true`.
+## Ubah Naskah atau Kecepatan Bicara
+Edit file `src/data/script.json`:
+- `voice`: default `id-ID-ArdiNeural`
+- `rate`: default `-4%` (ubah ke `+0%` atau `-8%` sesuai selera)
+- `scenes[].narration`: ubah teks narasi sesuai kebutuhan

@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --vh-bg-deep: #02040a;
+  --vh-bg-card: #0b1329;
+  --vh-bg-card-2: #060d1f;
+  --vh-cyan: #22d3ee;
+  --vh-blue: #0284c7;
+  --vh-blue-bright: #126bff;
+  --vh-green: #4ade80;
+  --vh-purple: #a855f7;
+  --vh-amber: #fbbf24;
+  --vh-rose: #fb7185;
+  --vh-text: #f1f5f9;
+  --vh-text-muted: rgba(226, 232, 240, 0.72);
+  --vh-border: rgba(34, 211, 238, 0.18);
+  --vh-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif;
+  --vh-font-mono: 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  background-color: var(--vh-bg-deep);
+  color: var(--vh-text);
+  font-family: var(--vh-font-sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
