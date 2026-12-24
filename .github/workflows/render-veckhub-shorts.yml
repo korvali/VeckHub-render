@@ -1,0 +1,106 @@
+name: Render VeckHub Shorts 9:16 (1 Menit)
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "Voice ID edge-tts"
+        required: false
+        default: "id-ID-ArdiNeural"
+      rate:
+        description: "Kecepatan bicara (mis. +2%, +0%, +5%)"
+        required: false
+        default: "+2%"
+      crf:
+        description: "Kualitas video H.264 (16-24)"
+        required: false
+        default: "18"
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/render-veckhub-shorts.yml"
+
+jobs:
+  render-shorts:
+    name: Generate AI Voice & Render 1080x1920 MP4
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg & Chromium libs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-noto-color-emoji libasound2t64 || sudo apt-get install -y libasound2 || true
+          sudo apt-get install -y libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm1 libgtk-3-0 libnspr4 libnss3 libxcomposite1 libxdamage1 libxfixes3 libxkbcommon0 libxrandr2 xdg-utils
+
+      - name: Install edge-tts
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install "edge-tts>=7.0.0"
+
+      - name: Generate AI Voice (id-ID-ArdiNeural) & Subtitle Sync
+        env:
+          EDGE_TTS_VOICE: ${{ inputs.voice || 'id-ID-ArdiNeural' }}
+          EDGE_TTS_RATE: ${{ inputs.rate || '+2%' }}
+          EDGE_TTS_PITCH: "+0Hz"
+        run: python3 scripts/generate_voice.py
+
+      - name: Install Node dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: TypeScript check
+        run: npm run typecheck
+
+      - name: Ensure Remotion Headless Browser
+        run: npx remotion browser ensure
+
+      - name: Render VeckHub Shorts 9:16 (1080x1920, 30fps)
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts VeckHubShorts out/veckhub-shorts-9x16.mp4 \
+            --codec=h264 \
+            --pixel-format=yuv420p \
+            --crf=${{ inputs.crf || '18' }} \
+            --concurrency=2 \
+            --gl=angle \
+            --timeout=120000
+
+      - name: Inspect final MP4 metadata
+        run: |
+          ls -lh out/veckhub-shorts-9x16.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/veckhub-shorts-9x16.mp4
+
+      - name: Upload 9:16 MP4 video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: veckhub-shorts-9x16-1080x1920
+          path: out/veckhub-shorts-9x16.mp4
+          retention-days: 30
+
+      - name: Upload audio & SRT subtitle artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: veckhub-shorts-audio-and-subtitles
+          path: |
+            public/audio/
+            public/subtitles/veckhub-shorts-9x16.srt
+            src/data/timeline.json
+          retention-days: 30

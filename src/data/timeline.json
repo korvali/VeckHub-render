@@ -1,0 +1,1033 @@
+{
+  "title": "VeckHub Shorts — 1 Menit Serba Praktis (9:16)",
+  "voice": "id-ID-ArdiNeural",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalDurationSec": 58.17,
+  "totalFrames": 1745,
+  "generatedBy": "fallback-estimate (akan ditimpa otomatis oleh scripts/generate_voice.py)",
+  "scenes": [
+    {
+      "id": "short_01_hook",
+      "chapter": "MASALAH BIASA",
+      "title": "Capek Ribet?",
+      "narration": "Buka banyak tab, disuruh daftar, penuh iklan, lalu diminta bayar? Ribet banget! Sekarang ada cara jauh lebih simpel: VeckHub.",
+      "audioFile": "audio/short_01_hook.mp3",
+      "startFrame": 0,
+      "durationInFrames": 265,
+      "audioDurationSec": 7.66,
+      "paddingBeforeSec": 0.2,
+      "subtitles": [
+        {
+          "text": "Buka banyak tab,",
+          "startMs": 200.0,
+          "endMs": 1202.2,
+          "words": [
+            {
+              "text": "Buka",
+              "startMs": 200.0,
+              "endMs": 486.4
+            },
+            {
+              "text": "banyak",
+              "startMs": 486.4,
+              "endMs": 915.9
+            },
+            {
+              "text": "tab,",
+              "startMs": 915.9,
+              "endMs": 1202.2
+            }
+          ]
+        },
+        {
+          "text": "disuruh daftar,",
+          "startMs": 1202.2,
+          "endMs": 2204.5,
+          "words": [
+            {
+              "text": "disuruh",
+              "startMs": 1202.2,
+              "endMs": 1703.4
+            },
+            {
+              "text": "daftar,",
+              "startMs": 1703.4,
+              "endMs": 2204.5
+            }
+          ]
+        },
+        {
+          "text": "penuh iklan,",
+          "startMs": 2204.5,
+          "endMs": 2992.0,
+          "words": [
+            {
+              "text": "penuh",
+              "startMs": 2204.5,
+              "endMs": 2562.4
+            },
+            {
+              "text": "iklan,",
+              "startMs": 2562.4,
+              "endMs": 2992.0
+            }
+          ]
+        },
+        {
+          "text": "lalu diminta bayar?",
+          "startMs": 2992.0,
+          "endMs": 4209.0,
+          "words": [
+            {
+              "text": "lalu",
+              "startMs": 2992.0,
+              "endMs": 3278.3
+            },
+            {
+              "text": "diminta",
+              "startMs": 3278.3,
+              "endMs": 3779.4
+            },
+            {
+              "text": "bayar?",
+              "startMs": 3779.4,
+              "endMs": 4209.0
+            }
+          ]
+        },
+        {
+          "text": "Ribet banget!",
+          "startMs": 4209.0,
+          "endMs": 5068.0,
+          "words": [
+            {
+              "text": "Ribet",
+              "startMs": 4209.0,
+              "endMs": 4566.9
+            },
+            {
+              "text": "banget!",
+              "startMs": 4566.9,
+              "endMs": 5068.0
+            }
+          ]
+        },
+        {
+          "text": "Sekarang ada cara jauh",
+          "startMs": 5068.0,
+          "endMs": 6428.2,
+          "words": [
+            {
+              "text": "Sekarang",
+              "startMs": 5068.0,
+              "endMs": 5640.7
+            },
+            {
+              "text": "ada",
+              "startMs": 5640.7,
+              "endMs": 5855.5
+            },
+            {
+              "text": "cara",
+              "startMs": 5855.5,
+              "endMs": 6141.9
+            },
+            {
+              "text": "jauh",
+              "startMs": 6141.9,
+              "endMs": 6428.2
+            }
+          ]
+        },
+        {
+          "text": "lebih simpel:",
+          "startMs": 6428.2,
+          "endMs": 7287.3,
+          "words": [
+            {
+              "text": "lebih",
+              "startMs": 6428.2,
+              "endMs": 6786.2
+            },
+            {
+              "text": "simpel:",
+              "startMs": 6786.2,
+              "endMs": 7287.3
+            }
+          ]
+        },
+        {
+          "text": "VeckHub.",
+          "startMs": 7287.3,
+          "endMs": 7860.0,
+          "words": [
+            {
+              "text": "VeckHub.",
+              "startMs": 7287.3,
+              "endMs": 7860.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short_02_definisi",
+      "chapter": "APA ITU VECKHUB",
+      "title": "Satu Tempat, Semua Ada",
+      "narration": "VeckHub itu satu tempat berisi banyak alat praktis yang langsung jalan di browser. Gratis seratus persen, tanpa login, dan tanpa batas pakai.",
+      "audioFile": "audio/short_02_definisi.mp3",
+      "startFrame": 265,
+      "durationInFrames": 301,
+      "audioDurationSec": 8.87,
+      "paddingBeforeSec": 0.2,
+      "subtitles": [
+        {
+          "text": "VeckHub itu satu tempat",
+          "startMs": 200.0,
+          "endMs": 1678.3,
+          "words": [
+            {
+              "text": "VeckHub",
+              "startMs": 200.0,
+              "endMs": 717.4
+            },
+            {
+              "text": "itu",
+              "startMs": 717.4,
+              "endMs": 939.2
+            },
+            {
+              "text": "satu",
+              "startMs": 939.2,
+              "endMs": 1234.8
+            },
+            {
+              "text": "tempat",
+              "startMs": 1234.8,
+              "endMs": 1678.3
+            }
+          ]
+        },
+        {
+          "text": "berisi banyak alat praktis",
+          "startMs": 1678.3,
+          "endMs": 3378.4,
+          "words": [
+            {
+              "text": "berisi",
+              "startMs": 1678.3,
+              "endMs": 2121.8
+            },
+            {
+              "text": "banyak",
+              "startMs": 2121.8,
+              "endMs": 2565.3
+            },
+            {
+              "text": "alat",
+              "startMs": 2565.3,
+              "endMs": 2861.0
+            },
+            {
+              "text": "praktis",
+              "startMs": 2861.0,
+              "endMs": 3378.4
+            }
+          ]
+        },
+        {
+          "text": "yang langsung jalan di",
+          "startMs": 3378.4,
+          "endMs": 4782.8,
+          "words": [
+            {
+              "text": "yang",
+              "startMs": 3378.4,
+              "endMs": 3674.1
+            },
+            {
+              "text": "langsung",
+              "startMs": 3674.1,
+              "endMs": 4265.4
+            },
+            {
+              "text": "jalan",
+              "startMs": 4265.4,
+              "endMs": 4635.0
+            },
+            {
+              "text": "di",
+              "startMs": 4635.0,
+              "endMs": 4782.8
+            }
+          ]
+        },
+        {
+          "text": "browser.",
+          "startMs": 4782.8,
+          "endMs": 5374.2,
+          "words": [
+            {
+              "text": "browser.",
+              "startMs": 4782.8,
+              "endMs": 5374.2
+            }
+          ]
+        },
+        {
+          "text": "Gratis seratus persen,",
+          "startMs": 5374.2,
+          "endMs": 6852.5,
+          "words": [
+            {
+              "text": "Gratis",
+              "startMs": 5374.2,
+              "endMs": 5817.7
+            },
+            {
+              "text": "seratus",
+              "startMs": 5817.7,
+              "endMs": 6335.1
+            },
+            {
+              "text": "persen,",
+              "startMs": 6335.1,
+              "endMs": 6852.5
+            }
+          ]
+        },
+        {
+          "text": "tanpa login,",
+          "startMs": 6852.5,
+          "endMs": 7665.6,
+          "words": [
+            {
+              "text": "tanpa",
+              "startMs": 6852.5,
+              "endMs": 7222.1
+            },
+            {
+              "text": "login,",
+              "startMs": 7222.1,
+              "endMs": 7665.6
+            }
+          ]
+        },
+        {
+          "text": "dan tanpa batas pakai.",
+          "startMs": 7665.6,
+          "endMs": 9070.0,
+          "words": [
+            {
+              "text": "dan",
+              "startMs": 7665.6,
+              "endMs": 7887.3
+            },
+            {
+              "text": "tanpa",
+              "startMs": 7887.3,
+              "endMs": 8256.9
+            },
+            {
+              "text": "batas",
+              "startMs": 8256.9,
+              "endMs": 8626.5
+            },
+            {
+              "text": "pakai.",
+              "startMs": 8626.5,
+              "endMs": 9070.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short_03_contoh_fungsi",
+      "chapter": "CONTOH FUNGSI",
+      "title": "Tinggal Ketik, Langsung Beres",
+      "narration": "Contohnya gampang: mau cek alamat internet? Ketik v spasi ip, langsung muncul. Bingung caranya? Ketik help, panduan gerak langkah demi langkah langsung memandu kamu sampai bisa.",
+      "audioFile": "audio/short_03_contoh_fungsi.mp3",
+      "startFrame": 566,
+      "durationInFrames": 349,
+      "audioDurationSec": 10.48,
+      "paddingBeforeSec": 0.2,
+      "subtitles": [
+        {
+          "text": "Contohnya gampang:",
+          "startMs": 200.0,
+          "endMs": 1372.1,
+          "words": [
+            {
+              "text": "Contohnya",
+              "startMs": 200.0,
+              "endMs": 820.5
+            },
+            {
+              "text": "gampang:",
+              "startMs": 820.5,
+              "endMs": 1372.1
+            }
+          ]
+        },
+        {
+          "text": "mau cek alamat internet?",
+          "startMs": 1372.1,
+          "endMs": 2820.0,
+          "words": [
+            {
+              "text": "mau",
+              "startMs": 1372.1,
+              "endMs": 1578.9
+            },
+            {
+              "text": "cek",
+              "startMs": 1578.9,
+              "endMs": 1785.8
+            },
+            {
+              "text": "alamat",
+              "startMs": 1785.8,
+              "endMs": 2199.5
+            },
+            {
+              "text": "internet?",
+              "startMs": 2199.5,
+              "endMs": 2820.0
+            }
+          ]
+        },
+        {
+          "text": "Ketik v spasi ip,",
+          "startMs": 2820.0,
+          "endMs": 3785.3,
+          "words": [
+            {
+              "text": "Ketik",
+              "startMs": 2820.0,
+              "endMs": 3164.7
+            },
+            {
+              "text": "v",
+              "startMs": 3164.7,
+              "endMs": 3233.7
+            },
+            {
+              "text": "spasi",
+              "startMs": 3233.7,
+              "endMs": 3578.4
+            },
+            {
+              "text": "ip,",
+              "startMs": 3578.4,
+              "endMs": 3785.3
+            }
+          ]
+        },
+        {
+          "text": "langsung muncul.",
+          "startMs": 3785.3,
+          "endMs": 4819.5,
+          "words": [
+            {
+              "text": "langsung",
+              "startMs": 3785.3,
+              "endMs": 4336.8
+            },
+            {
+              "text": "muncul.",
+              "startMs": 4336.8,
+              "endMs": 4819.5
+            }
+          ]
+        },
+        {
+          "text": "Bingung caranya?",
+          "startMs": 4819.5,
+          "endMs": 5853.7,
+          "words": [
+            {
+              "text": "Bingung",
+              "startMs": 4819.5,
+              "endMs": 5302.1
+            },
+            {
+              "text": "caranya?",
+              "startMs": 5302.1,
+              "endMs": 5853.7
+            }
+          ]
+        },
+        {
+          "text": "Ketik help,",
+          "startMs": 5853.7,
+          "endMs": 6543.2,
+          "words": [
+            {
+              "text": "Ketik",
+              "startMs": 5853.7,
+              "endMs": 6198.4
+            },
+            {
+              "text": "help,",
+              "startMs": 6198.4,
+              "endMs": 6543.2
+            }
+          ]
+        },
+        {
+          "text": "panduan gerak langkah demi",
+          "startMs": 6543.2,
+          "endMs": 8128.9,
+          "words": [
+            {
+              "text": "panduan",
+              "startMs": 6543.2,
+              "endMs": 7025.8
+            },
+            {
+              "text": "gerak",
+              "startMs": 7025.8,
+              "endMs": 7370.5
+            },
+            {
+              "text": "langkah",
+              "startMs": 7370.5,
+              "endMs": 7853.2
+            },
+            {
+              "text": "demi",
+              "startMs": 7853.2,
+              "endMs": 8128.9
+            }
+          ]
+        },
+        {
+          "text": "langkah langsung memandu kamu",
+          "startMs": 8128.9,
+          "endMs": 9921.6,
+          "words": [
+            {
+              "text": "langkah",
+              "startMs": 8128.9,
+              "endMs": 8611.6
+            },
+            {
+              "text": "langsung",
+              "startMs": 8611.6,
+              "endMs": 9163.2
+            },
+            {
+              "text": "memandu",
+              "startMs": 9163.2,
+              "endMs": 9645.8
+            },
+            {
+              "text": "kamu",
+              "startMs": 9645.8,
+              "endMs": 9921.6
+            }
+          ]
+        },
+        {
+          "text": "sampai bisa.",
+          "startMs": 9921.6,
+          "endMs": 10680.0,
+          "words": [
+            {
+              "text": "sampai",
+              "startMs": 9921.6,
+              "endMs": 10335.3
+            },
+            {
+              "text": "bisa.",
+              "startMs": 10335.3,
+              "endMs": 10680.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short_04_contoh_pintar",
+      "chapter": "CONTOH UNGGULAN",
+      "title": "Bagikan & Mode AI",
+      "narration": "Mau berbagi alat ke teman? Klik tombol Share, kirim tautannya, langsung terbuka otomatis. Butuh teman ngobrol pintar? Aktifkan mode AI dengan gaya bahasamu sendiri.",
+      "audioFile": "audio/short_04_contoh_pintar.mp3",
+      "startFrame": 915,
+      "durationInFrames": 325,
+      "audioDurationSec": 9.68,
+      "paddingBeforeSec": 0.2,
+      "subtitles": [
+        {
+          "text": "Mau berbagi alat ke",
+          "startMs": 200.0,
+          "endMs": 1298.4,
+          "words": [
+            {
+              "text": "Mau",
+              "startMs": 200.0,
+              "endMs": 406.0
+            },
+            {
+              "text": "berbagi",
+              "startMs": 406.0,
+              "endMs": 886.5
+            },
+            {
+              "text": "alat",
+              "startMs": 886.5,
+              "endMs": 1161.1
+            },
+            {
+              "text": "ke",
+              "startMs": 1161.1,
+              "endMs": 1298.4
+            }
+          ]
+        },
+        {
+          "text": "teman?",
+          "startMs": 1298.4,
+          "endMs": 1710.4,
+          "words": [
+            {
+              "text": "teman?",
+              "startMs": 1298.4,
+              "endMs": 1710.4
+            }
+          ]
+        },
+        {
+          "text": "Klik tombol Share,",
+          "startMs": 1710.4,
+          "endMs": 2808.8,
+          "words": [
+            {
+              "text": "Klik",
+              "startMs": 1710.4,
+              "endMs": 1985.0
+            },
+            {
+              "text": "tombol",
+              "startMs": 1985.0,
+              "endMs": 2396.9
+            },
+            {
+              "text": "Share,",
+              "startMs": 2396.9,
+              "endMs": 2808.8
+            }
+          ]
+        },
+        {
+          "text": "kirim tautannya,",
+          "startMs": 2808.8,
+          "endMs": 3838.6,
+          "words": [
+            {
+              "text": "kirim",
+              "startMs": 2808.8,
+              "endMs": 3152.1
+            },
+            {
+              "text": "tautannya,",
+              "startMs": 3152.1,
+              "endMs": 3838.6
+            }
+          ]
+        },
+        {
+          "text": "langsung terbuka otomatis.",
+          "startMs": 3838.6,
+          "endMs": 5486.2,
+          "words": [
+            {
+              "text": "langsung",
+              "startMs": 3838.6,
+              "endMs": 4387.8
+            },
+            {
+              "text": "terbuka",
+              "startMs": 4387.8,
+              "endMs": 4868.4
+            },
+            {
+              "text": "otomatis.",
+              "startMs": 4868.4,
+              "endMs": 5486.2
+            }
+          ]
+        },
+        {
+          "text": "Butuh teman ngobrol pintar?",
+          "startMs": 5486.2,
+          "endMs": 7133.9,
+          "words": [
+            {
+              "text": "Butuh",
+              "startMs": 5486.2,
+              "endMs": 5829.5
+            },
+            {
+              "text": "teman",
+              "startMs": 5829.5,
+              "endMs": 6172.8
+            },
+            {
+              "text": "ngobrol",
+              "startMs": 6172.8,
+              "endMs": 6653.3
+            },
+            {
+              "text": "pintar?",
+              "startMs": 6653.3,
+              "endMs": 7133.9
+            }
+          ]
+        },
+        {
+          "text": "Aktifkan mode AI dengan",
+          "startMs": 7133.9,
+          "endMs": 8507.0,
+          "words": [
+            {
+              "text": "Aktifkan",
+              "startMs": 7133.9,
+              "endMs": 7683.1
+            },
+            {
+              "text": "mode",
+              "startMs": 7683.1,
+              "endMs": 7957.7
+            },
+            {
+              "text": "AI",
+              "startMs": 7957.7,
+              "endMs": 8095.0
+            },
+            {
+              "text": "dengan",
+              "startMs": 8095.0,
+              "endMs": 8507.0
+            }
+          ]
+        },
+        {
+          "text": "gaya bahasamu sendiri.",
+          "startMs": 8507.0,
+          "endMs": 9880.0,
+          "words": [
+            {
+              "text": "gaya",
+              "startMs": 8507.0,
+              "endMs": 8781.6
+            },
+            {
+              "text": "bahasamu",
+              "startMs": 8781.6,
+              "endMs": 9330.8
+            },
+            {
+              "text": "sendiri.",
+              "startMs": 9330.8,
+              "endMs": 9880.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short_05_aman_seru",
+      "chapter": "AMAN & SERU",
+      "title": "Privasi Terjaga, Ada Hiburan",
+      "narration": "Semua pekerjaan jalan di perangkatmu sendiri, jadi aman dan privasi terjaga. Lagi bosan? Ketik VeckHub strip strip hujan untuk hiburan seru!",
+      "audioFile": "audio/short_05_aman_seru.mp3",
+      "startFrame": 1240,
+      "durationInFrames": 289,
+      "audioDurationSec": 8.47,
+      "paddingBeforeSec": 0.2,
+      "subtitles": [
+        {
+          "text": "Semua pekerjaan jalan di",
+          "startMs": 200.0,
+          "endMs": 1682.2,
+          "words": [
+            {
+              "text": "Semua",
+              "startMs": 200.0,
+              "endMs": 552.9
+            },
+            {
+              "text": "pekerjaan",
+              "startMs": 552.9,
+              "endMs": 1188.2
+            },
+            {
+              "text": "jalan",
+              "startMs": 1188.2,
+              "endMs": 1541.1
+            },
+            {
+              "text": "di",
+              "startMs": 1541.1,
+              "endMs": 1682.2
+            }
+          ]
+        },
+        {
+          "text": "perangkatmu sendiri,",
+          "startMs": 1682.2,
+          "endMs": 3023.3,
+          "words": [
+            {
+              "text": "perangkatmu",
+              "startMs": 1682.2,
+              "endMs": 2458.7
+            },
+            {
+              "text": "sendiri,",
+              "startMs": 2458.7,
+              "endMs": 3023.3
+            }
+          ]
+        },
+        {
+          "text": "jadi aman dan privasi",
+          "startMs": 3023.3,
+          "endMs": 4293.8,
+          "words": [
+            {
+              "text": "jadi",
+              "startMs": 3023.3,
+              "endMs": 3305.7
+            },
+            {
+              "text": "aman",
+              "startMs": 3305.7,
+              "endMs": 3588.0
+            },
+            {
+              "text": "dan",
+              "startMs": 3588.0,
+              "endMs": 3799.8
+            },
+            {
+              "text": "privasi",
+              "startMs": 3799.8,
+              "endMs": 4293.8
+            }
+          ]
+        },
+        {
+          "text": "terjaga.",
+          "startMs": 4293.8,
+          "endMs": 4858.5,
+          "words": [
+            {
+              "text": "terjaga.",
+              "startMs": 4293.8,
+              "endMs": 4858.5
+            }
+          ]
+        },
+        {
+          "text": "Lagi bosan?",
+          "startMs": 4858.5,
+          "endMs": 5564.3,
+          "words": [
+            {
+              "text": "Lagi",
+              "startMs": 4858.5,
+              "endMs": 5140.8
+            },
+            {
+              "text": "bosan?",
+              "startMs": 5140.8,
+              "endMs": 5564.3
+            }
+          ]
+        },
+        {
+          "text": "Ketik VeckHub strip strip",
+          "startMs": 5564.3,
+          "endMs": 7117.2,
+          "words": [
+            {
+              "text": "Ketik",
+              "startMs": 5564.3,
+              "endMs": 5917.2
+            },
+            {
+              "text": "VeckHub",
+              "startMs": 5917.2,
+              "endMs": 6411.3
+            },
+            {
+              "text": "strip",
+              "startMs": 6411.3,
+              "endMs": 6764.2
+            },
+            {
+              "text": "strip",
+              "startMs": 6764.2,
+              "endMs": 7117.2
+            }
+          ]
+        },
+        {
+          "text": "hujan untuk hiburan seru!",
+          "startMs": 7117.2,
+          "endMs": 8670.0,
+          "words": [
+            {
+              "text": "hujan",
+              "startMs": 7117.2,
+              "endMs": 7470.1
+            },
+            {
+              "text": "untuk",
+              "startMs": 7470.1,
+              "endMs": 7823.0
+            },
+            {
+              "text": "hiburan",
+              "startMs": 7823.0,
+              "endMs": 8317.1
+            },
+            {
+              "text": "seru!",
+              "startMs": 8317.1,
+              "endMs": 8670.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short_06_cta",
+      "chapter": "COBA SEKARANG",
+      "title": "veckhub.cc",
+      "narration": "Yuk coba sekarang di veckhub titik cc. Satu tempat praktis, gratis, dan cocok buat semua!",
+      "audioFile": "audio/short_06_cta.mp3",
+      "startFrame": 1529,
+      "durationInFrames": 216,
+      "audioDurationSec": 6.05,
+      "paddingBeforeSec": 0.2,
+      "subtitles": [
+        {
+          "text": "Yuk coba sekarang di",
+          "startMs": 200.0,
+          "endMs": 1571.3,
+          "words": [
+            {
+              "text": "Yuk",
+              "startMs": 200.0,
+              "endMs": 442.0
+            },
+            {
+              "text": "coba",
+              "startMs": 442.0,
+              "endMs": 764.7
+            },
+            {
+              "text": "sekarang",
+              "startMs": 764.7,
+              "endMs": 1410.0
+            },
+            {
+              "text": "di",
+              "startMs": 1410.0,
+              "endMs": 1571.3
+            }
+          ]
+        },
+        {
+          "text": "veckhub titik cc.",
+          "startMs": 1571.3,
+          "endMs": 2781.3,
+          "words": [
+            {
+              "text": "veckhub",
+              "startMs": 1571.3,
+              "endMs": 2136.0
+            },
+            {
+              "text": "titik",
+              "startMs": 2136.0,
+              "endMs": 2539.3
+            },
+            {
+              "text": "cc.",
+              "startMs": 2539.3,
+              "endMs": 2781.3
+            }
+          ]
+        },
+        {
+          "text": "Satu tempat praktis,",
+          "startMs": 2781.3,
+          "endMs": 4233.3,
+          "words": [
+            {
+              "text": "Satu",
+              "startMs": 2781.3,
+              "endMs": 3104.0
+            },
+            {
+              "text": "tempat",
+              "startMs": 3104.0,
+              "endMs": 3588.0
+            },
+            {
+              "text": "praktis,",
+              "startMs": 3588.0,
+              "endMs": 4233.3
+            }
+          ]
+        },
+        {
+          "text": "gratis, dan cocok buat",
+          "startMs": 4233.3,
+          "endMs": 5766.0,
+          "words": [
+            {
+              "text": "gratis,",
+              "startMs": 4233.3,
+              "endMs": 4798.0
+            },
+            {
+              "text": "dan",
+              "startMs": 4798.0,
+              "endMs": 5040.0
+            },
+            {
+              "text": "cocok",
+              "startMs": 5040.0,
+              "endMs": 5443.3
+            },
+            {
+              "text": "buat",
+              "startMs": 5443.3,
+              "endMs": 5766.0
+            }
+          ]
+        },
+        {
+          "text": "semua!",
+          "startMs": 5766.0,
+          "endMs": 6250.0,
+          "words": [
+            {
+              "text": "semua!",
+              "startMs": 5766.0,
+              "endMs": 6250.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
