@@ -1,0 +1,29 @@
+{
+  "name": "veckhub-remotion-video",
+  "version": "1.0.0",
+  "description": "Video tutorial dan pengenalan VeckHub (16:9, 1080p, >=5 menit) menggunakan Remotion + edge-tts id-ID-ArdiNeural dengan subtitle tersinkronisasi penuh.",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "studio": "remotion studio src/index.ts",
+    "tts": "python3 scripts/generate_tts.py",
+    "render": "remotion render src/index.ts VeckHubTutorial out/veckhub-tutorial.mp4 --codec=h264 --crf=18",
+    "render:preview": "remotion render src/index.ts VeckHubTutorial out/veckhub-preview.mp4 --codec=h264 --crf=26 --frames=0-900",
+    "typecheck": "tsc --noEmit",
+    "build:all": "npm run tts && npm run render"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.242",
+    "@remotion/google-fonts": "4.0.242",
+    "@remotion/transitions": "4.0.242",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.242"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.2"
+  }
+}

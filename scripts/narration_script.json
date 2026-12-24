@@ -1,0 +1,96 @@
+{
+  "title": "Panduan Lengkap VeckHub — Terminal All-in-One di Browser",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "leadInMs": 350,
+  "tailOutMs": 750,
+  "scenes": [
+    {
+      "id": "01-intro",
+      "chapter": "Pembuka",
+      "title": "Selamat Datang di VeckHub",
+      "subtitle": "Satu Terminal, Berbagai Tools di Browser",
+      "narration": "Pernah merasa lelah karena harus membuka belasan tab browser, mengunduh banyak aplikasi berbeda, atau terus-menerus mendaftar akun baru hanya untuk menjalankan satu tool sederhana? Di era serba cepat seperti sekarang, produktivitas justru sering terhambat oleh tampilan yang terlalu penuh dan proses yang berbelit-belit. Karena itulah, hadir VeckHub! Sebuah platform unik bergaya terminal modern yang bisa langsung kamu akses dari browser di alamat veckhub dot cc. Dalam video ini, kita akan membahas secara lengkap apa itu VeckHub, mengapa tampilannya berbentuk terminal, apa saja keunggulannya, hingga cara memakainya langkah demi langkah sampai mahir."
+    },
+    {
+      "id": "02-definition",
+      "chapter": "Definisi",
+      "title": "Apa Itu VeckHub?",
+      "subtitle": "Terminal Platform All-in-One Berbasis Web",
+      "narration": "Secara sederhana, VeckHub adalah terminal platform yang menyediakan berbagai macam tools untuk semua kalangan di dalam satu aplikasi web. Baik kamu seorang pelajar, kreator konten, pekerja kantor, maupun developer, semuanya bisa memanfaatkan VeckHub tanpa perlu instalasi rumit karena cukup berjalan di atas browser modern yang mendukung HTML5 dan JavaScript. Menariknya lagi, bagi kamu yang sebelumnya mengenal nama Korvali, perlu diketahui bahwa Korvali telah menyelesaikan masa operasionalnya dan kini kembali sebagai VeckHub dengan seluruh fungsi yang tetap dipertahankan. Ditambah dukungan Progressive Web App atau PWA dan Service Worker, VeckHub terasa ringan seperti aplikasi bawaan di perangkatmu."
+    },
+    {
+      "id": "03-why-terminal",
+      "chapter": "Alasan",
+      "title": "Mengapa Harus Berbentuk Terminal?",
+      "subtitle": "Fokus, Cepat, dan Bebas Gangguan",
+      "narration": "Mungkin banyak yang bertanya, kenapa sih VeckHub memilih antarmuka terminal, bukan website penuh tombol seperti biasanya? Jawabannya sederhana: kecepatan dan fokus. Pada website tradisional, kamu harus mencari menu, melewati banyak halaman, menutup berbagai jendela pop-up, dan menunggu halaman berat selesai dimuat. Di VeckHub, semuanya dipadatkan ke dalam satu baris perintah yang bersih, elegan, dan bebas gangguan. Kamu cukup mengetik perintah yang dibutuhkan lalu tekan Enter, dan hasilnya langsung tampil di layar output. Desainnya juga responsif, nyaman dipakai baik di layar komputer desktop maupun di ponsel saat bepergian."
+    },
+    {
+      "id": "04-advantages",
+      "chapter": "Keunggulan",
+      "title": "Keunggulan Utama VeckHub",
+      "subtitle": "Gratis, Tanpa Login, Tanpa Limit",
+      "narration": "Lalu, apa yang membuat VeckHub layak dijadikan senjata harianmu? Ada empat keunggulan besar yang langsung terasa sejak pertama kali membuka halamannya. Pertama, seratus persen gratis, tanpa biaya tersembunyi dan tanpa batasan pemakaian atau limit yang membatasi aktivitasmu. Kedua, tanpa login sama sekali, jadi kamu tidak perlu repot mengisi formulir pendaftaran atau mengingat password baru. Ketiga, sangat ringan dan cepat karena berjalan langsung di sisi klien tanpa beban server tambahan. Keempat, fleksibel untuk semua kalangan, dilengkapi antarmuka gelap bernuansa cyan yang nyaman di mata bahkan saat dipakai dalam waktu lama."
+    },
+    {
+      "id": "05-privacy",
+      "chapter": "Privasi",
+      "title": "Privasi Total Tanpa Server Penyimpanan",
+      "subtitle": "100% Client-Side di Browser Kamu",
+      "narration": "Di zaman ketika kebocoran data sering menjadi kekhawatiran, VeckHub mengambil pendekatan yang sangat berani dan transparan. Semua pemrosesan di VeckHub dijalankan langsung oleh browser kamu tanpa server penyimpanan milik VeckHub. Artinya, tim VeckHub tidak memiliki server untuk menampung, tidak mencatat, dan sama sekali tidak mengetahui aktivitas, teks, file, maupun kredensial seperti token atau API Key yang kamu masukkan. Lalu bagaimana jika sebuah fitur perlu terhubung ke layanan pihak ketiga seperti penyedia AI? Koneksi tersebut dilakukan secara langsung dari browser kamu menuju layanan pihak ketiga terkait, tanpa singgah di server VeckHub."
+    },
+    {
+      "id": "06-getting-started",
+      "chapter": "Tutorial Pemula",
+      "title": "Cara Memakai VeckHub untuk Pemula",
+      "subtitle": "Mulai dengan Perintah help",
+      "narration": "Buat kamu yang baru pertama kali datang ke VeckHub dan belum pernah memakai terminal sebelumnya, jangan khawatir! Di layar awal sudah ada petunjuk ramah: ketik perintah help lalu tekan Enter. Secara otomatis, VeckHub akan memutar tutorial interaktif beranimasi langkah demi langkah. Pertama, ia akan mendemonstrasikan perintah yang valid seperti echo Halo VeckHub!, sehingga teks tersebut langsung muncul dengan tanda centang hijau. Kedua, ia juga mencontohkan perintah yang tidak dikenal seperti halo dunia, agar kamu tahu pesan error berwarna merah jika terjadi salah ketik. Bahkan saat mengetik huruf v dan e, VeckHub otomatis memberi saran kata VeckHub agar pengetikan jadi lebih cepat."
+    },
+    {
+      "id": "07-commands",
+      "chapter": "Perintah Inti",
+      "title": "Menguasai Perintah Inti & Singkatan",
+      "subtitle": "perintah, clear, echo, dan v <tool>",
+      "narration": "Setelah memahami tutorial dasar, saatnya mengenal perintah-perintah inti yang paling sering dipakai. Ketik perintah untuk menampilkan seluruh daftar tools resmi yang dimuat dari file konfigurasi command dot json. Gunakan perintah clear kapan saja ketika layar terminal sudah penuh dan kamu ingin membersihkannya kembali ke tampilan awal. Untuk menjalankan tool tertentu, cukup gunakan format VeckHub spasi nama tool, misalnya VeckHub ip untuk melihat alamat IP internet kamu. Ingin lebih singkat lagi? Cukup ganti kata VeckHub dengan huruf v saja, jadi v ip memiliki arti yang persis sama! Setiap kali tool berhasil dijalankan, tersedia juga tombol Share untuk menyalin tautan langsung ke perintah tersebut."
+    },
+    {
+      "id": "08-memory-easteregg",
+      "chapter": "Memori & Easter Egg",
+      "title": "Memori Pintar FIFO & Efek Hujan",
+      "subtitle": "Riwayat 10 Perintah & VeckHub --hujan",
+      "narration": "Bukan hanya itu, VeckHub menyimpan riwayat hingga sepuluh perintah terakhir secara lokal menggunakan sistem memori FIFO di localStorage browsermu. Saat kamu menekan panah atas atau panah bawah, kamu bisa berpindah antar perintah sebelumnya dengan mudah, atau tekan tombol Escape untuk membatalkan ketikan. Ketika memori sudah penuh melebihi sepuluh perintah, perintah paling lama akan dihapus otomatis disertai notifikasi toast di pojok layar. Menariknya lagi, saat sesi dibuka kembali, riwayat lama bisa dipulihkan dengan tombol coba perintah ini kembali. Dan sebagai hiburan tersembunyi, cobalah ketik VeckHub spasi strip strip hujan! Layar terminalmu akan dihiasi animasi hujan cyan yang kecepatannya bisa diatur dengan angka seperti plus dua, atau dihentikan dengan perintah stop."
+    },
+    {
+      "id": "09-ai-mode",
+      "chapter": "Mode AI",
+      "title": "Mode AI: Perintah Bahasa Alami",
+      "subtitle": "OpenAI, Gemini, Groq, BYOS & Persona Kustom",
+      "narration": "Sekarang kita masuk ke salah satu fitur paling keren di VeckHub, yaitu Mode AI! Tombol Mode AI berwarna ungu di bagian header memungkinkan kamu mengetik dengan bahasa sehari-hari, lalu AI akan menerjemahkannya menjadi eksekusi tools VeckHub secara otomatis. Kamu bebas memilih empat penyedia AI: OpenAI dengan model bawaan gpt-4o-mini, Gemini dengan gemini-2.5-flash, Groq dengan llama-3.3-70b-versatile, atau BYOS jika ingin menghubungkan endpoint server backend milikmu sendiri. Nama model bebas kamu ubah, dan API Key disimpan seratus persen lokal di browser. Lebih seru lagi, kamu bisa mengatur kepribadian AI kustom sesuai selera, misalnya berbicara seperti hacker cyberpunk yang santai atau gaya bahasa ramah pilihanmu sendiri!"
+    },
+    {
+      "id": "10-addon-pwa",
+      "chapter": "Add-on & PWA",
+      "title": "Ekosistem Add-on & Dukungan PWA",
+      "subtitle": "Ekstensi Modular Langsung dari Header",
+      "narration": "Agar fungsionalitasnya terus berkembang tanpa membebani halaman utama, VeckHub juga dilengkapi menu Add-on di bagian navigasi atas. Dari dropdown Add-on ini, kamu dapat melihat badge jumlah add-on yang sedang aktif, memantau status apakah sedang memuat, aktif, atau mengalami kendala, serta menekan tombol refresh untuk memperbarui daftar. Setiap add-on dapat dijalankan atau dihentikan secara individual, atau gunakan tombol hentikan semua jika ingin menonaktifkannya sekaligus. Ditambah integrasi Service Worker yang terdaftar secara otomatis di latar belakang, VeckHub siap diakses dengan cepat dan stabil melalui browser desktop maupun perangkat mobile."
+    },
+    {
+      "id": "11-articles-legal",
+      "chapter": "Dokumentasi & Legal",
+      "title": "Pusat Article & Disclaimer Transparan",
+      "subtitle": "Belajar Lebih Dalam & Gunakan Secara Bijak",
+      "narration": "Kalau kamu ingin memahami filosofi dan panduan lebih dalam, cukup klik tombol Article di header atau footer. Di dalamnya tersedia enam dokumentasi resmi, mulai dari mengenal susunan Article, memahami Mode AI, alasan kenapa bentuknya terminal, kenapa bisa gratis, alasan tanpa login, hingga tips khusus bagi pengguna yang tidak berasal dari dunia IT. Selain itu, VeckHub juga menyertakan halaman Tentang dan Disclaimer yang transparan dalam empat poin utama: tidak ada server penyimpanan konten, kepatuhan pada hukum di Indonesia, tanggung jawab penuh pengguna atas data dan kredensial lokal, serta larangan memakai platform untuk spam, scam, phishing, atau tindakan penipuan lainnya."
+    },
+    {
+      "id": "12-outro",
+      "chapter": "Penutup",
+      "title": "Saatnya Coba VeckHub Sekarang",
+      "subtitle": "www.veckhub.cc — Cepat, Privat, Gratis",
+      "narration": "Dengan kombinasi kecepatan antarmuka terminal, jaminan privasi tanpa server penyimpanan, Mode AI yang fleksibel, serta kebebasan penuh tanpa login dan tanpa biaya, VeckHub adalah pilihan tepat untuk memudahkan aktivitas digitalmu setiap hari. Cukup buka browser, kunjungi veckhub dot cc, ketik help untuk mencoba tutorial interaktif, lalu ketik perintah untuk mulai menjelajahi semua tools yang tersedia. Terima kasih sudah menonton sampai akhir! Jangan ragu untuk membagikan video ini kepada teman-temanmu yang suka kerja cepat, praktis, dan aman. Sampai jumpa di terminal VeckHub!"
+    }
+  ]
+}

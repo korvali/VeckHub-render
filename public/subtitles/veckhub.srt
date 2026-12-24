@@ -1,0 +1,791 @@
+1
+00:00:00,350 --> 00:00:02,916
+Pernah merasa lelah karena harus membuka
+
+2
+00:00:02,936 --> 00:00:05,800
+belasan tab browser, mengunduh banyak aplikasi
+
+3
+00:00:05,820 --> 00:00:08,325
+berbeda, atau terus-menerus mendaftar akun
+
+4
+00:00:08,345 --> 00:00:10,860
+baru hanya untuk menjalankan satu tool
+
+5
+00:00:10,880 --> 00:00:13,665
+sederhana? Di era serba cepat seperti
+
+6
+00:00:13,685 --> 00:00:15,805
+sekarang, produktivitas justru sering
+
+7
+00:00:15,825 --> 00:00:18,801
+terhambat oleh tampilan yang terlalu penuh dan
+
+8
+00:00:18,821 --> 00:00:20,360
+proses yang berbelit-belit.
+
+9
+00:00:20,600 --> 00:00:22,591
+Karena itulah, hadir VeckHub!
+
+10
+00:00:22,831 --> 00:00:25,499
+Sebuah platform unik bergaya terminal modern
+
+11
+00:00:25,519 --> 00:00:28,727
+yang bisa langsung kamu akses dari browser di
+
+12
+00:00:28,747 --> 00:00:30,415
+alamat veckhub dot cc.
+
+13
+00:00:30,655 --> 00:00:33,674
+Dalam video ini, kita akan membahas secara
+
+14
+00:00:33,694 --> 00:00:36,506
+lengkap apa itu VeckHub, mengapa tampilannya
+
+15
+00:00:36,526 --> 00:00:39,131
+berbentuk terminal, apa saja keunggulannya,
+
+16
+00:00:39,221 --> 00:00:41,864
+hingga cara memakainya langkah demi langkah
+
+17
+00:00:41,884 --> 00:00:42,809
+sampai mahir.
+
+18
+00:00:44,150 --> 00:00:46,629
+Secara sederhana, VeckHub adalah terminal
+
+19
+00:00:46,649 --> 00:00:49,369
+platform yang menyediakan berbagai macam tools
+
+20
+00:00:49,389 --> 00:00:52,288
+untuk semua kalangan di dalam satu aplikasi
+
+21
+00:00:52,308 --> 00:00:55,288
+web. Baik kamu seorang pelajar, kreator
+
+22
+00:00:55,308 --> 00:00:58,006
+konten, pekerja kantor, maupun developer,
+
+23
+00:00:58,096 --> 00:01:00,816
+semuanya bisa memanfaatkan VeckHub tanpa perlu
+
+24
+00:01:00,836 --> 00:01:03,786
+instalasi rumit karena cukup berjalan di atas
+
+25
+00:01:03,806 --> 00:01:06,347
+browser modern yang mendukung HTML5 dan
+
+26
+00:01:06,367 --> 00:01:09,449
+JavaScript. Menariknya lagi, bagi kamu yang
+
+27
+00:01:09,469 --> 00:01:11,897
+sebelumnya mengenal nama Korvali, perlu
+
+28
+00:01:11,917 --> 00:01:14,303
+diketahui bahwa Korvali telah menyelesaikan
+
+29
+00:01:14,323 --> 00:01:16,991
+masa operasionalnya dan kini kembali sebagai
+
+30
+00:01:17,011 --> 00:01:19,578
+VeckHub dengan seluruh fungsi yang tetap
+
+31
+00:01:19,598 --> 00:01:22,047
+dipertahankan. Ditambah dukungan Progressive
+
+32
+00:01:22,067 --> 00:01:24,862
+Web App atau PWA dan Service Worker,
+
+33
+00:01:24,952 --> 00:01:27,646
+VeckHub terasa ringan seperti aplikasi bawaan
+
+34
+00:01:27,666 --> 00:01:28,642
+di perangkatmu.
+
+35
+00:01:29,983 --> 00:01:32,694
+Mungkin banyak yang bertanya, kenapa sih
+
+36
+00:01:32,714 --> 00:01:35,193
+VeckHub memilih antarmuka terminal, bukan
+
+37
+00:01:35,213 --> 00:01:37,546
+website penuh tombol seperti biasanya?
+
+38
+00:01:37,786 --> 00:01:40,366
+Jawabannya sederhana: kecepatan dan fokus.
+
+39
+00:01:40,606 --> 00:01:43,418
+Pada website tradisional, kamu harus mencari
+
+40
+00:01:43,438 --> 00:01:45,986
+menu, melewati banyak halaman, menutup
+
+41
+00:01:46,006 --> 00:01:48,844
+berbagai jendela pop-up, dan menunggu halaman
+
+42
+00:01:48,864 --> 00:01:50,250
+berat selesai dimuat.
+
+43
+00:01:50,490 --> 00:01:53,585
+Di VeckHub, semuanya dipadatkan ke dalam satu
+
+44
+00:01:53,605 --> 00:01:56,845
+baris perintah yang bersih, elegan, dan bebas
+
+45
+00:01:56,865 --> 00:01:59,802
+gangguan. Kamu cukup mengetik perintah yang
+
+46
+00:01:59,822 --> 00:02:02,558
+dibutuhkan lalu tekan Enter, dan hasilnya
+
+47
+00:02:02,578 --> 00:02:04,758
+langsung tampil di layar output.
+
+48
+00:02:04,998 --> 00:02:07,836
+Desainnya juga responsif, nyaman dipakai baik
+
+49
+00:02:07,856 --> 00:02:10,730
+di layar komputer desktop maupun di ponsel
+
+50
+00:02:10,750 --> 00:02:11,727
+saat bepergian.
+
+51
+00:02:13,083 --> 00:02:16,204
+Lalu, apa yang membuat VeckHub layak dijadikan
+
+52
+00:02:16,224 --> 00:02:19,186
+senjata harianmu? Ada empat keunggulan besar
+
+53
+00:02:19,206 --> 00:02:21,747
+yang langsung terasa sejak pertama kali
+
+54
+00:02:21,767 --> 00:02:24,592
+membuka halamannya. Pertama, seratus persen
+
+55
+00:02:24,612 --> 00:02:27,348
+gratis, tanpa biaya tersembunyi dan tanpa
+
+56
+00:02:27,368 --> 00:02:30,011
+batasan pemakaian atau limit yang membatasi
+
+57
+00:02:30,031 --> 00:02:33,213
+aktivitasmu. Kedua, tanpa login sama sekali,
+
+58
+00:02:33,303 --> 00:02:36,228
+jadi kamu tidak perlu repot mengisi formulir
+
+59
+00:02:36,248 --> 00:02:38,657
+pendaftaran atau mengingat password baru.
+
+60
+00:02:38,897 --> 00:02:41,557
+Ketiga, sangat ringan dan cepat karena
+
+61
+00:02:41,577 --> 00:02:44,477
+berjalan langsung di sisi klien tanpa beban
+
+62
+00:02:44,497 --> 00:02:47,271
+server tambahan. Keempat, fleksibel untuk
+
+63
+00:02:47,291 --> 00:02:49,796
+semua kalangan, dilengkapi antarmuka gelap
+
+64
+00:02:49,816 --> 00:02:53,048
+bernuansa cyan yang nyaman di mata bahkan saat
+
+65
+00:02:53,068 --> 00:02:54,813
+dipakai dalam waktu lama.
+
+66
+00:02:56,183 --> 00:02:59,134
+Di zaman ketika kebocoran data sering menjadi
+
+67
+00:02:59,154 --> 00:03:01,402
+kekhawatiran, VeckHub mengambil pendekatan
+
+68
+00:03:01,422 --> 00:03:03,653
+yang sangat berani dan transparan.
+
+69
+00:03:03,893 --> 00:03:06,151
+Semua pemrosesan di VeckHub dijalankan
+
+70
+00:03:06,171 --> 00:03:08,712
+langsung oleh browser kamu tanpa server
+
+71
+00:03:08,732 --> 00:03:10,245
+penyimpanan milik VeckHub.
+
+72
+00:03:10,485 --> 00:03:13,247
+Artinya, tim VeckHub tidak memiliki server
+
+73
+00:03:13,267 --> 00:03:16,148
+untuk menampung, tidak mencatat, dan sama
+
+74
+00:03:16,168 --> 00:03:19,250
+sekali tidak mengetahui aktivitas, teks, file,
+
+75
+00:03:19,340 --> 00:03:22,266
+maupun kredensial seperti token atau API Key
+
+76
+00:03:22,286 --> 00:03:23,620
+yang kamu masukkan.
+
+77
+00:03:23,860 --> 00:03:26,376
+Lalu bagaimana jika sebuah fitur perlu
+
+78
+00:03:26,396 --> 00:03:28,988
+terhubung ke layanan pihak ketiga seperti
+
+79
+00:03:29,008 --> 00:03:32,021
+penyedia AI? Koneksi tersebut dilakukan secara
+
+80
+00:03:32,041 --> 00:03:34,633
+langsung dari browser kamu menuju layanan
+
+81
+00:03:34,653 --> 00:03:37,748
+pihak ketiga terkait, tanpa singgah di server
+
+82
+00:03:37,768 --> 00:03:38,309
+VeckHub.
+
+83
+00:03:39,650 --> 00:03:42,781
+Buat kamu yang baru pertama kali datang ke
+
+84
+00:03:42,801 --> 00:03:45,393
+VeckHub dan belum pernah memakai terminal
+
+85
+00:03:45,413 --> 00:03:47,122
+sebelumnya, jangan khawatir!
+
+86
+00:03:47,362 --> 00:03:50,714
+Di layar awal sudah ada petunjuk ramah: ketik
+
+87
+00:03:50,734 --> 00:03:52,888
+perintah help lalu tekan Enter.
+
+88
+00:03:53,128 --> 00:03:55,992
+Secara otomatis, VeckHub akan memutar tutorial
+
+89
+00:03:56,012 --> 00:03:58,472
+interaktif beranimasi langkah demi langkah.
+
+90
+00:03:58,712 --> 00:04:01,243
+Pertama, ia akan mendemonstrasikan perintah
+
+91
+00:04:01,263 --> 00:04:03,827
+yang valid seperti echo Halo VeckHub!,
+
+92
+00:04:03,917 --> 00:04:06,611
+sehingga teks tersebut langsung muncul dengan
+
+93
+00:04:06,631 --> 00:04:07,991
+tanda centang hijau.
+
+94
+00:04:08,231 --> 00:04:10,967
+Kedua, ia juga mencontohkan perintah yang
+
+95
+00:04:10,987 --> 00:04:14,031
+tidak dikenal seperti halo dunia, agar kamu
+
+96
+00:04:14,051 --> 00:04:16,976
+tahu pesan error berwarna merah jika terjadi
+
+97
+00:04:16,996 --> 00:04:20,498
+salah ketik. Bahkan saat mengetik huruf v dan
+
+98
+00:04:20,518 --> 00:04:23,639
+e, VeckHub otomatis memberi saran kata VeckHub
+
+99
+00:04:23,659 --> 00:04:25,865
+agar pengetikan jadi lebih cepat.
+
+100
+00:04:27,217 --> 00:04:29,671
+Setelah memahami tutorial dasar, saatnya
+
+101
+00:04:29,691 --> 00:04:32,077
+mengenal perintah-perintah inti yang paling
+
+102
+00:04:32,097 --> 00:04:34,599
+sering dipakai. Ketik perintah untuk
+
+103
+00:04:34,619 --> 00:04:37,262
+menampilkan seluruh daftar tools resmi yang
+
+104
+00:04:37,282 --> 00:04:40,332
+dimuat dari file konfigurasi command dot json.
+
+105
+00:04:40,572 --> 00:04:43,548
+Gunakan perintah clear kapan saja ketika layar
+
+106
+00:04:43,568 --> 00:04:46,007
+terminal sudah penuh dan kamu ingin
+
+107
+00:04:46,027 --> 00:04:48,436
+membersihkannya kembali ke tampilan awal.
+
+108
+00:04:48,676 --> 00:04:51,540
+Untuk menjalankan tool tertentu, cukup gunakan
+
+109
+00:04:51,560 --> 00:04:54,271
+format VeckHub spasi nama tool, misalnya
+
+110
+00:04:54,291 --> 00:04:57,191
+VeckHub ip untuk melihat alamat IP internet
+
+111
+00:04:57,211 --> 00:04:59,660
+kamu. Ingin lebih singkat lagi?
+
+112
+00:04:59,900 --> 00:05:03,182
+Cukup ganti kata VeckHub dengan huruf v saja,
+
+113
+00:05:03,272 --> 00:05:06,452
+jadi v ip memiliki arti yang persis sama!
+
+114
+00:05:06,692 --> 00:05:09,555
+Setiap kali tool berhasil dijalankan, tersedia
+
+115
+00:05:09,575 --> 00:05:12,116
+juga tombol Share untuk menyalin tautan
+
+116
+00:05:12,136 --> 00:05:14,008
+langsung ke perintah tersebut.
+
+117
+00:05:15,350 --> 00:05:18,112
+Bukan hanya itu, VeckHub menyimpan riwayat
+
+118
+00:05:18,132 --> 00:05:20,825
+hingga sepuluh perintah terakhir secara lokal
+
+119
+00:05:20,845 --> 00:05:23,565
+menggunakan sistem memori FIFO di localStorage
+
+120
+00:05:23,585 --> 00:05:26,804
+browsermu. Saat kamu menekan panah atas atau
+
+121
+00:05:26,824 --> 00:05:29,484
+panah bawah, kamu bisa berpindah antar
+
+122
+00:05:29,504 --> 00:05:32,317
+perintah sebelumnya dengan mudah, atau tekan
+
+123
+00:05:32,337 --> 00:05:34,721
+tombol Escape untuk membatalkan ketikan.
+
+124
+00:05:34,961 --> 00:05:37,578
+Ketika memori sudah penuh melebihi sepuluh
+
+125
+00:05:37,598 --> 00:05:40,385
+perintah, perintah paling lama akan dihapus
+
+126
+00:05:40,405 --> 00:05:43,048
+otomatis disertai notifikasi toast di pojok
+
+127
+00:05:43,068 --> 00:05:46,073
+layar. Menariknya lagi, saat sesi dibuka
+
+128
+00:05:46,093 --> 00:05:48,906
+kembali, riwayat lama bisa dipulihkan dengan
+
+129
+00:05:48,926 --> 00:05:51,132
+tombol coba perintah ini kembali.
+
+130
+00:05:51,372 --> 00:05:54,235
+Dan sebagai hiburan tersembunyi, cobalah ketik
+
+131
+00:05:54,255 --> 00:05:56,435
+VeckHub spasi strip strip hujan!
+
+132
+00:05:56,675 --> 00:05:59,318
+Layar terminalmu akan dihiasi animasi hujan
+
+133
+00:05:59,338 --> 00:06:01,930
+cyan yang kecepatannya bisa diatur dengan
+
+134
+00:06:01,950 --> 00:06:05,070
+angka seperti plus dua, atau dihentikan dengan
+
+135
+00:06:05,090 --> 00:06:06,041
+perintah stop.
+
+136
+00:06:07,383 --> 00:06:10,616
+Sekarang kita masuk ke salah satu fitur paling
+
+137
+00:06:10,636 --> 00:06:13,217
+keren di VeckHub, yaitu Mode AI!
+
+138
+00:06:13,457 --> 00:06:16,665
+Tombol Mode AI berwarna ungu di bagian header
+
+139
+00:06:16,685 --> 00:06:18,994
+memungkinkan kamu mengetik dengan bahasa
+
+140
+00:06:19,014 --> 00:06:21,519
+sehari-hari, lalu AI akan menerjemahkannya
+
+141
+00:06:21,539 --> 00:06:23,772
+menjadi eksekusi tools VeckHub secara
+
+142
+00:06:23,792 --> 00:06:26,729
+otomatis. Kamu bebas memilih empat penyedia
+
+143
+00:06:26,749 --> 00:06:29,611
+AI: OpenAI dengan model bawaan gpt-4o-mini,
+
+144
+00:06:29,701 --> 00:06:32,231
+Gemini dengan gemini-2.5-flash, Groq dengan
+
+145
+00:06:32,251 --> 00:06:34,833
+llama-3.3-70b-versatile, atau BYOS jika ingin
+
+146
+00:06:34,853 --> 00:06:37,290
+menghubungkan endpoint server backend milikmu
+
+147
+00:06:37,310 --> 00:06:40,143
+sendiri. Nama model bebas kamu ubah,
+
+148
+00:06:40,233 --> 00:06:43,415
+dan API Key disimpan seratus persen lokal di
+
+149
+00:06:43,435 --> 00:06:46,799
+browser. Lebih seru lagi, kamu bisa mengatur
+
+150
+00:06:46,819 --> 00:06:49,657
+kepribadian AI kustom sesuai selera, misalnya
+
+151
+00:06:49,677 --> 00:06:52,397
+berbicara seperti hacker cyberpunk yang santai
+
+152
+00:06:52,417 --> 00:06:55,083
+atau gaya bahasa ramah pilihanmu sendiri!
+
+153
+00:06:56,450 --> 00:06:58,887
+Agar fungsionalitasnya terus berkembang tanpa
+
+154
+00:06:58,907 --> 00:07:01,284
+membebani halaman utama, VeckHub juga
+
+155
+00:07:01,304 --> 00:07:03,896
+dilengkapi menu Add-on di bagian navigasi
+
+156
+00:07:03,916 --> 00:07:07,229
+atas. Dari dropdown Add-on ini, kamu dapat
+
+157
+00:07:07,249 --> 00:07:10,300
+melihat badge jumlah add-on yang sedang aktif,
+
+158
+00:07:10,390 --> 00:07:13,277
+memantau status apakah sedang memuat, aktif,
+
+159
+00:07:13,367 --> 00:07:16,180
+atau mengalami kendala, serta menekan tombol
+
+160
+00:07:16,200 --> 00:07:18,148
+refresh untuk memperbarui daftar.
+
+161
+00:07:18,388 --> 00:07:21,108
+Setiap add-on dapat dijalankan atau dihentikan
+
+162
+00:07:21,128 --> 00:07:23,531
+secara individual, atau gunakan tombol
+
+163
+00:07:23,551 --> 00:07:25,911
+hentikan semua jika ingin menonaktifkannya
+
+164
+00:07:25,931 --> 00:07:28,637
+sekaligus. Ditambah integrasi Service Worker
+
+165
+00:07:28,657 --> 00:07:31,198
+yang terdaftar secara otomatis di latar
+
+166
+00:07:31,218 --> 00:07:34,005
+belakang, VeckHub siap diakses dengan cepat
+
+167
+00:07:34,025 --> 00:07:36,617
+dan stabil melalui browser desktop maupun
+
+168
+00:07:36,637 --> 00:07:37,664
+perangkat mobile.
+
+169
+00:07:39,017 --> 00:07:41,993
+Kalau kamu ingin memahami filosofi dan panduan
+
+170
+00:07:42,013 --> 00:07:45,006
+lebih dalam, cukup klik tombol Article di
+
+171
+00:07:45,026 --> 00:07:46,361
+header atau footer.
+
+172
+00:07:46,601 --> 00:07:49,344
+Di dalamnya tersedia enam dokumentasi resmi,
+
+173
+00:07:49,434 --> 00:07:52,272
+mulai dari mengenal susunan Article, memahami
+
+174
+00:07:52,292 --> 00:07:55,128
+Mode AI, alasan kenapa bentuknya terminal,
+
+175
+00:07:55,218 --> 00:07:57,978
+kenapa bisa gratis, alasan tanpa login,
+
+176
+00:07:58,068 --> 00:08:00,968
+hingga tips khusus bagi pengguna yang tidak
+
+177
+00:08:00,988 --> 00:08:02,656
+berasal dari dunia IT.
+
+178
+00:08:02,896 --> 00:08:05,709
+Selain itu, VeckHub juga menyertakan halaman
+
+179
+00:08:05,729 --> 00:08:08,397
+Tentang dan Disclaimer yang transparan dalam
+
+180
+00:08:08,417 --> 00:08:11,538
+empat poin utama: tidak ada server penyimpanan
+
+181
+00:08:11,558 --> 00:08:14,394
+konten, kepatuhan pada hukum di Indonesia,
+
+182
+00:08:14,484 --> 00:08:17,383
+tanggung jawab penuh pengguna atas data dan
+
+183
+00:08:17,403 --> 00:08:19,857
+kredensial lokal, serta larangan memakai
+
+184
+00:08:19,877 --> 00:08:22,903
+platform untuk spam, scam, phishing, atau
+
+185
+00:08:22,923 --> 00:08:24,436
+tindakan penipuan lainnya.
+
+186
+00:08:25,783 --> 00:08:28,320
+Dengan kombinasi kecepatan antarmuka terminal,
+
+187
+00:08:28,410 --> 00:08:31,274
+jaminan privasi tanpa server penyimpanan, Mode
+
+188
+00:08:31,294 --> 00:08:34,414
+AI yang fleksibel, serta kebebasan penuh tanpa
+
+189
+00:08:34,434 --> 00:08:37,529
+login dan tanpa biaya, VeckHub adalah pilihan
+
+190
+00:08:37,549 --> 00:08:39,910
+tepat untuk memudahkan aktivitas digitalmu
+
+191
+00:08:39,930 --> 00:08:42,960
+setiap hari. Cukup buka browser, kunjungi
+
+192
+00:08:42,980 --> 00:08:45,948
+veckhub dot cc, ketik help untuk mencoba
+
+193
+00:08:45,968 --> 00:08:48,832
+tutorial interaktif, lalu ketik perintah untuk
+
+194
+00:08:48,852 --> 00:08:51,595
+mulai menjelajahi semua tools yang tersedia.
+
+195
+00:08:51,835 --> 00:08:54,501
+Terima kasih sudah menonton sampai akhir!
+
+196
+00:08:54,741 --> 00:08:57,691
+Jangan ragu untuk membagikan video ini kepada
+
+197
+00:08:57,711 --> 00:09:00,624
+teman-temanmu yang suka kerja cepat, praktis,
+
+198
+00:09:00,714 --> 00:09:03,983
+dan aman. Sampai jumpa di terminal VeckHub!
